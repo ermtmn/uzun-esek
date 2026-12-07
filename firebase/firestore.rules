@@ -1,0 +1,53 @@
+rules_version = '2';
+
+// Uzun Eşek - Cloud Firestore güvenlik kuralları
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Bir seviyede oyunun kurallarıyla ulaşılabilecek en yüksek puan (oyundaki maxScore ile aynı).
+    function maxScore(r) {
+      return 13000 * (r * (r + 1) / 2 + 3 * r) + 5000;
+    }
+    function themeOk(t) {
+      return t in ['sinif', 'piknik', 'bahce', 'sahil'];
+    }
+    function validScore(d) {
+      return d.keys().hasOnly(['name', 'score', 'theme', 'round', 'at', 'wk', 'wScore', 'wRound', 'wTheme'])
+        && d.keys().hasAll(['name', 'score', 'theme', 'round', 'at', 'wk', 'wScore', 'wRound', 'wTheme'])
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 40
+        && d.score is int && d.score >= 0
+        && d.round is int && d.round >= 1 && d.round <= 200
+        && d.score <= maxScore(d.round)
+        && themeOk(d.theme)
+        && d.at is int
+        && d.wk is int && d.wk >= 0
+        && d.wScore is int && d.wScore >= 0
+        && d.wRound is int && d.wRound >= 1 && d.wRound <= 200
+        && d.wScore <= maxScore(d.wRound)
+        && themeOk(d.wTheme);
+    }
+
+    // Herkes tabloyu okuyabilir; her oyuncu yalnızca kendi skor belgesini yazar ve silebilir.
+    match /scores/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.uid == uid && validScore(request.resource.data);
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Uygunsuz ad bildirimleri: oyuncular yalnızca ekleyebilir, okuyamaz. Firebase konsolundan incelenir.
+    match /reports/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['target', 'name', 'by', 'at'])
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.target is string && request.resource.data.target.size() < 128
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.at == request.time;
+      allow read, update, delete: if false;
+    }
+
+    // Diğer her şey kapalı.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

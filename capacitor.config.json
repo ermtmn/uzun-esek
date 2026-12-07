@@ -1,0 +1,26 @@
+{
+  "appId": "com.azaleasan.uzunesek",
+  "appName": "Uzun Eşek",
+  "webDir": "www",
+  "backgroundColor": "#ffd23f",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#ffd23f",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "android": {
+    "backgroundColor": "#ffd23f"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 4000,
+      "launchAutoHide": false,
+      "backgroundColor": "#ffd23f",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "overlaysWebView": true,
+      "style": "LIGHT"
+    }
+  }
+}

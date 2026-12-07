@@ -1,0 +1,30 @@
+{
+  "name": "uzun-esek",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Uzun Eşek - mobil oyun",
+  "scripts": {
+    "build": "node build.mjs",
+    "sync": "node build.mjs && npx cap sync",
+    "assets": "npx @capacitor/assets generate --iconBackgroundColor '#ffd23f' --iconBackgroundColorDark '#ffd23f' --splashBackgroundColor '#ffd23f' --splashBackgroundColorDark '#1f2430'"
+  },
+  "dependencies": {
+    "@capacitor-community/keep-awake": "^8.0.1",
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.1.0",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
+    "firebase": "^13.4.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.0",
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "@fontsource/patrick-hand": "^5.3.1",
+    "esbuild": "^0.28.2"
+  }
+}

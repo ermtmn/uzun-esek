@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Uzun Eşek</string>
+    <string name="title_activity_main">Uzun Eşek</string>
+    <string name="package_name">com.azaleasan.uzunesek</string>
+    <string name="custom_url_scheme">com.azaleasan.uzunesek</string>
+</resources>
