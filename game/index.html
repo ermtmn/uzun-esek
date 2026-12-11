@@ -28,7 +28,7 @@ button{cursor:pointer}
 </head>
 <body>
 <style>
-.app{position:relative;height:100dvh;max-width:980px;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top)}
+.app{position:relative;height:100dvh;max-width:480px;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top)}
 @media(min-width:1000px) and (min-height:700px){.app{height:calc(100dvh - 32px);margin-top:16px;border-radius:28px;border:4px solid var(--line);box-shadow:0 10px 0 var(--line)}}
 .scr{flex:1;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 18px}
 .scr>*{flex-shrink:0}
@@ -160,7 +160,7 @@ button{cursor:pointer}
 .mission.done .mt b{background:var(--teal);color:#10302c}
 .mission.wk .mt b{background:#cfe0ff;color:#1f2430}
 /* önizleme boş alanı doldurur: en az ince şerit, en fazla sahnenin tamamı (yanlar kırpılmaz) */
-.hero{aspect-ratio:auto!important;flex:1 0 auto;min-height:calc((min(100vw,980px) - 28px) * 4.4 / 16);max-height:calc((min(100vw,980px) - 28px) * 8.6 / 16)}
+.hero{aspect-ratio:auto!important;flex:1 0 auto;min-height:calc((min(100vw,480px) - 28px) * 4.4 / 16);max-height:calc((min(100vw,480px) - 28px) * 8.6 / 16)}
 .mrow{display:flex;align-items:center;gap:8px}.mrow .mbar{flex:1}.mrow small{flex:none;white-space:nowrap}
 .bcard{display:flex!important;align-items:center;gap:8px!important}
 .bt{font-size:11px;line-height:1.1;flex:none;text-align:center}
@@ -174,12 +174,13 @@ button{cursor:pointer}
 @media(max-width:370px){.logo h1{font-size:22px!important}.mark{width:36px!important}#sHome .best{font-size:11px;padding:3px 7px}#sHome .bar .ic{width:38px;height:38px}
  .arow .chip{font-size:12px!important;padding:4px 8px}.chip.duo svg{display:none}.badges{gap:0}.prow .play{font-size:20px;padding:2px 14px}.mt{font-size:12.5px}}
 @media(max-height:620px){.hero{display:none!important}}
-@media(max-height:700px){.hero{min-height:calc((min(100vw,980px) - 28px) * 4 / 16)}.prow .name,.prow .play{min-height:46px}}
+@media(max-height:700px){.hero{min-height:calc((min(100vw,480px) - 28px) * 4 / 16)}.prow .name,.prow .play{min-height:46px}}
 </style>
 <section class="scr" id="sHome">
   <div class="bar">
     <div class="logo"><svg class="mark" aria-hidden="true" viewBox="0 0 64 64"><g stroke="#2a2230" stroke-width="2.6" stroke-linejoin="round"><ellipse cx="19" cy="15" rx="6" ry="13.5" transform="rotate(-24 19 15)" fill="#9b908a"/><ellipse cx="45" cy="15" rx="6" ry="13.5" transform="rotate(24 45 15)" fill="#9b908a"/></g><ellipse cx="19.5" cy="16" rx="2.4" ry="8.5" transform="rotate(-24 19.5 16)" fill="#f2b3aa"/><ellipse cx="44.5" cy="16" rx="2.4" ry="8.5" transform="rotate(24 44.5 16)" fill="#f2b3aa"/><path d="M13 33 C12 19 21 13.5 32 13.5 C43 13.5 52 19 51 33 Z" fill="#aaa09a" stroke="#2a2230" stroke-width="2.6" stroke-linejoin="round"/><path d="M25 16 l2.5-9 l3.5 6.5 l2.5-8 l2.5 7 l3-6 l-1 10 Z" fill="#4a3b33" stroke="#2a2230" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="32" cy="45" rx="19.5" ry="15" fill="#efe3d6" stroke="#2a2230" stroke-width="2.6"/><ellipse cx="17" cy="38" rx="3.6" ry="2.2" fill="#ff8a8a" opacity=".55"/><ellipse cx="47" cy="38" rx="3.6" ry="2.2" fill="#ff8a8a" opacity=".55"/><g stroke="#2a2230" stroke-width="2"><ellipse cx="24.5" cy="27.5" rx="4" ry="4.8" fill="#fff"/><ellipse cx="39.5" cy="27.5" rx="4" ry="4.8" fill="#fff"/></g><circle cx="25.5" cy="28.5" r="2.4" fill="#2a2230"/><circle cx="40.5" cy="28.5" r="2.4" fill="#2a2230"/><circle cx="26.3" cy="27.2" r=".9" fill="#fff"/><circle cx="41.3" cy="27.2" r=".9" fill="#fff"/><path d="M20 20.5 q4-2.5 8 0 M36 20.5 q4-2.5 8 0" fill="none" stroke="#2a2230" stroke-width="2" stroke-linecap="round"/><ellipse cx="25.5" cy="40" rx="2.1" ry="1.5" fill="#2a2230"/><ellipse cx="38.5" cy="40" rx="2.1" ry="1.5" fill="#2a2230"/><path d="M20.5 46 Q32 60 43.5 46 Z" fill="#8a2433" stroke="#2a2230" stroke-width="2.4" stroke-linejoin="round"/><path d="M22.8 47.3 H41.2" stroke="#fff" stroke-width="3"/><path d="M27 53.8 q5 2.4 10 0" fill="none" stroke="#ff7a8a" stroke-width="2.4" stroke-linecap="round"/></svg><h1>Uzun <span>Eşek</span></h1></div>
     <span class="best" id="bestChip">Rekor: 0</span>
+    <button class="ic" id="musHome" aria-label="Müziği aç/kapat"></button>
     <button class="ic" id="sndHome" aria-label="Sesi aç/kapat"></button>
   </div>
   <div class="card hero"><canvas id="pv" aria-hidden="true"></canvas><span class="tag" id="heroTag">Lise sınıfı</span></div>
@@ -212,47 +213,26 @@ button{cursor:pointer}
 .hearts{display:flex;gap:2px;font-size:18px;color:var(--red);letter-spacing:1px}
 .hearts i{font-style:normal}.hearts i.off{opacity:.25}
 .score{min-width:96px;text-align:right;font:800 26px "Baloo 2",sans-serif;padding:2px 12px;border-radius:14px;border:3px solid var(--line);background:var(--card);box-shadow:0 3px 0 var(--line)}
-.stage{position:relative;width:min(100%,calc((100dvh - 250px) * 16 / 10));margin:0 auto;aspect-ratio:16/10;border-radius:18px;border:4px solid var(--line);overflow:hidden;background:#2e5140;box-shadow:var(--sh);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.stage{position:relative;flex:1 1 auto;min-height:0;width:calc(100% + 24px);margin:0 -12px;border-radius:0;border:4px solid var(--line);border-left:0;border-right:0;overflow:hidden;background:#2e5140;box-shadow:var(--sh);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.ctrl{flex:1;display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;min-height:110px;max-height:230px;margin-top:auto}
-.tip{margin:auto 0;text-align:center;font:800 clamp(18px,4.6vw,24px)/1.2 "Baloo 2",sans-serif;padding:0 8px;min-height:2.4em;display:grid;place-items:center}
+.ctrl{flex:0 0 auto;display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;height:clamp(96px,14dvh,132px)}
+.ctrl.tilt{grid-template-columns:1fr}.ctrl.tilt #bL,.ctrl.tilt #bR{display:none}
+.ctrl.tilt #bJ{font-size:30px}
+.tip{position:absolute;left:10px;right:10px;top:10px;z-index:2;margin:0;text-align:center;font:800 clamp(15px,4.2vw,19px)/1.2 "Baloo 2",sans-serif;padding:6px 12px;border-radius:16px;background:rgba(255,250,240,.88);color:#1f2430;box-shadow:0 3px 0 rgba(31,36,48,.5);pointer-events:none}
+.tip:empty{display:none}
+.tilthint{position:absolute;left:50%;top:84px;transform:translateX(-50%);z-index:2;font:800 13px Nunito,sans-serif;padding:3px 10px;border-radius:999px;background:rgba(31,36,48,.72);color:#fff;pointer-events:none;white-space:nowrap}
+.tilthint[hidden]{display:none}
+#rot{position:fixed;inset:0;z-index:80;background:var(--bg);color:var(--ink);display:none;place-items:center;text-align:center;padding:24px;font:800 22px/1.3 "Baloo 2",sans-serif}
+#rot svg{width:84px;height:84px;display:block;margin:0 auto 12px}
+@media (orientation:landscape) and (pointer:coarse) and (max-height:540px){#rot{display:grid}}
 .pb{border-radius:22px;border:3px solid var(--line);background:var(--card);box-shadow:0 6px 0 var(--line);font:800 22px "Baloo 2",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .pb svg{width:38px;height:38px}
 .pb small{font:800 13px Nunito,sans-serif;opacity:.7}
 .pb.on{background:var(--teal);color:#10302c}
 #bJ.on{background:var(--red);color:#fff}
 .pb.hit{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
-@media (orientation:portrait) and (max-width:700px){
- #sGame .stage{width:calc(100% + 24px);max-width:none;margin:0 -12px;border-radius:0;border-left:0;border-right:0;box-shadow:0 4px 0 var(--line);aspect-ratio:4/3}
- #sGame .tip{font-size:clamp(15px,4.2vw,20px);min-height:2.2em}
- #sGame .ctrl{max-height:200px}
-}
+
 .fsb[hidden]{display:none}
-@media (orientation:landscape) and (max-height:620px){
- /* yatay telefon: sahne ortada tam yükseklik, kontroller ve bilgiler iki yanda */
- .app{height:100dvh;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none}
- #sGame{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) minmax(0,1.3fr);
-  grid-template-areas:"p g f" "m g s" "j g h" "l g r";gap:6px 8px;padding:6px max(8px,env(safe-area-inset-left)) 6px max(8px,env(safe-area-inset-right));overflow:hidden}
- .hud,.ctrl{display:contents}
- #pauseBtn{grid-area:p;justify-self:start;width:40px;height:40px}
- #fsBtn{grid-area:f;justify-self:end;width:40px;height:40px}
- .hud .mid{grid-area:m;align-items:flex-start;min-width:0}
- .hud .lv{font-size:16px}
- .hud .role{font-size:11px;line-height:1.15;white-space:normal;max-width:100%;padding:2px 8px;border-radius:10px}
- .hearts{grid-area:h;justify-self:end;align-self:start}
- #hScore{grid-area:s;justify-self:end;min-width:0;font-size:20px;padding:1px 10px}
- .stage{grid-area:g;align-self:center;width:min(calc(100vw - 232px),calc((100dvh - 12px) * 1.6))!important;height:auto;aspect-ratio:16/10!important;margin:0!important;border-width:3px}
- .tip{display:none}
- #bJ{grid-area:j;min-height:0}
- #bL{grid-area:l;min-height:0}
- #bR{grid-area:r;min-height:0}
- .pb{width:100%;height:100%;min-height:0;font-size:18px;border-radius:18px}
- .pb svg{width:30px;height:30px}
- #bJ.on{background:var(--red);color:#fff}
- .fingers{grid-area:g;align-self:end;position:relative;inset:auto;z-index:2;margin:0 8px 8px;height:72px;min-height:0;max-height:none}
- .fingers button{background:rgba(255,250,240,.9);color:#1f2430;font-size:26px}
- .fingers[hidden]{display:none}
-}
 
 </style>
 <section class="scr" id="sGame" hidden>
@@ -263,8 +243,7 @@ button{cursor:pointer}
     <div class="score" id="hScore">0</div>
     <button class="ic fsb" id="fsBtn" aria-label="Tam ekran" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
-  <div class="stage"><canvas id="cv" aria-label="Uzun Eşek oyun alanı"></canvas></div>
-  <p class="tip" id="tip" aria-live="polite"></p>
+  <div class="stage"><canvas id="cv" aria-label="Uzun Eşek oyun alanı"></canvas><p class="tip" id="tip" aria-live="polite"></p><span class="tilthint" id="tiltHint" hidden>📱 Telefonu sağa-sola eğ</span></div>
   <div class="fingers" id="fingers" hidden role="group" aria-label="Kaç parmak">
     <button data-f="1">1<small>parmak</small></button><button data-f="2">2<small>parmak</small></button><button data-f="3">3<small>parmak</small></button><button data-f="4">4<small>parmak</small></button><button data-f="5">5<small>parmak</small></button>
   </div>
@@ -299,7 +278,7 @@ button{cursor:pointer}
 </style>
 <section class="scr" id="sRoom" hidden>
   <div class="bar"><button class="ic" id="roomBack" aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 class="ttl" style="margin:0">Arkadaşınla oyna</h2></div>
-  <p class="mut" style="margin:12px 2px">İki telefon, bir oda kodu. Biri atlar, biri eğilir; ikiniz aynı anda Sol/Sağ ile mücadele edersiniz. İlk 3 turu kazanan maçı alır.</p>
+  <p class="mut" style="margin:12px 2px">İki telefon, bir oda kodu. Biri atlar, biri eğilir; ikiniz aynı anda telefonu eğerek mücadele edersiniz. İlk 3 turu kazanan maçı alır.</p>
   <div class="card rcard" id="rIdle">
     <button class="btn" id="rCreate">Oda kur</button>
     <div class="or mut">ya da arkadaşının kodunu gir</div>
@@ -334,11 +313,11 @@ button{cursor:pointer}
   <h2 class="ttl">Nasıl oynanır</h2>
   <div class="how">
     <div class="card"><h3>Atlarken: eşekleri yık</h3><p>Takımınız 5 kişi. Eşeklerin sırtında gezen ok istediğin sırtın üstüne gelince ZIPLA'ya bas; kesik çizgi uçuş yolunu gösterir. Kırmızı ok yere düşeceğini, sarı ok arkadaşının üstüne konacağını gösterir. Hepiniz aynı sırta binerseniz o eşek yıkılır. Sırtların altındaki çubuk, eşeğin ne kadar dayanacağını gösterir.</p></div>
-    <div class="card"><h3>Sırtta: dengede kal</h3><p>Konduktan sonra ekranda bir denge çubuğu çıkar. Topu ortadaki yeşil bölgede tut: sağa kayıyorsa Sol'a, sola kayıyorsa Sağ'a bas. İster tek tek dokun, ister basılı tut: basılı tuttukça top o yöne kayar. Top kırmızı bölgede kısa süre kalırsa düşersin. Tam ortada kalırsan bonus puan alırsın. Seviye arttıkça yeşil bölge daralır.</p></div>
-    <div class="card"><h3>Eğilirken: dayan</h3><p>Sarı oklu eşek sensin. Rakipler senin sırtına binmeye çalışır; her binişte Sol/Sağ ile dayan. Beşi de biner ve yıkılmazsan atlama sırası sizde.</p></div>
+    <div class="card"><h3>Sırtta: dengede kal</h3><p>Konduktan sonra ekranda bir denge çubuğu çıkar. Topu ortadaki yeşil bölgede tut: <b>telefonu sağa-sola eğerek</b> topu ortaya getir. Top sağa kayıyorsa telefonu sola, sola kayıyorsa sağa eğ. Telefonun hareket sensörü yoksa ya da izin vermediysen ekrandaki Sol/Sağ düğmeleriyle oynarsın. Top kırmızı bölgede kısa süre kalırsa düşersin. Tam ortada kalırsan bonus puan alırsın. Seviye arttıkça yeşil bölge daralır.</p></div>
+    <div class="card"><h3>Eğilirken: dayan</h3><p>Sarı oklu eşek sensin. Rakipler senin sırtına binmeye çalışır; her binişte telefonu eğerek dayan. Beşi de biner ve yıkılmazsan atlama sırası sizde.</p></div>
     <div class="card"><h3>Uzun eşek, kaç parmak?</h3><p>Beş kişi de bindiyse ve eşekler yıkılmadıysa başçı parmak gösterir. Atlarken parmak sayısını sen seçersin; eşekler bilemezse siz kazanırsınız. Eğilirken sen tahmin edersin: elin gölgesi bir an görünür, dikkatli bak! Bilirsen atlama sırası sizde.</p></div>
     <div class="card"><h3>Seri, rozet ve görevler</h3><p>Üst üste tam isabetler puanını x2, x3 diye katlar. Her gün yeni bir görev gelir; günlük görevi üst üste yaptıkça ödülü büyür (+1.000'den +5.000'e). Her hafta da büyük bir görev ve pazartesi sıfırlanan bir haftalık sıralama var.</p></div>
-    <div class="card"><h3>Arkadaşınla oyna (2 kişi)</h3><p>Ana ekrandaki "Arkadaşınla oyna"ya bas, oda kur ve 4 harfli kodu arkadaşına gönder. Biri atlar, biri eğilir. Sırta konunca atlayan dengede kalmaya, eğilen dayanmaya çalışır; ikiniz aynı anda Sol/Sağ'a basarsınız. Önce düşen ya da yıkılan turu kaybeder. İlk 3 turu kazanan maçı alır.</p></div>
+    <div class="card"><h3>Arkadaşınla oyna (2 kişi)</h3><p>Ana ekrandaki "Arkadaşınla oyna"ya bas, oda kur ve 4 harfli kodu arkadaşına gönder. Biri atlar, biri eğilir. Sırta konunca atlayan dengede kalmaya, eğilen dayanmaya çalışır; ikiniz aynı anda telefonu eğerek dengeye çalışırsınız. Önce düşen ya da yıkılan turu kaybeder. İlk 3 turu kazanan maçı alır.</p></div>
     <div class="card"><h3>Ayakta kalan devam eder</h3><p>Kazanan rolünü korur, kaybeden eğilir. Kaybedilen her tur bir can götürür, 3 can bitince oyun biter. Kazandığın her turda seviye artar ve oyun zorlaşır.</p></div>
     <div class="card"><h3>Gizlilik ve destek</h3><p>Oyun yalnızca yazdığın oyuncu adını ve skorunu saklar; sıralama ekranından skorlarını istediğin an silebilirsin. Soru, öneri ve sorunlar için: <a href="mailto:support@azaleasan.com">support@azaleasan.com</a> · <a href="https://azaleasan.com/uzun-esek/privacy/" target="_blank" rel="noopener">gizlilik politikası</a> · <a href="https://azaleasan.com/support/" target="_blank" rel="noopener">destek</a>.</p></div>
   </div>
@@ -382,6 +361,7 @@ button{cursor:pointer}
     <button class="btn" id="termsOk">Kabul ediyorum</button>
   </div>
 </div>
+<div id="rot" role="alert"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18.5" r="1" fill="currentColor"/></svg>Uzun Eşek dikey oynanır.<br>Telefonu dik tut.</div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="sheet" id="shMatch" hidden><div class="in">
   <div class="grab"></div><h2 id="mTitle">Maç bitti</h2><div class="big" id="mScore">0 – 0</div><p class="note mut" id="mNote" style="margin:0"></p>
@@ -629,6 +609,28 @@ function ooo(){if(!audio||muted)return;try{const t=audio.currentTime,lp=audio.cr
  for(let i=0;i<6;i++){const o=audio.createOscillator(),g=audio.createGain(),f=200+Math.random()*80;o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.62,t+1.1);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.022,t+.15);g.gain.exponentialRampToValueAtTime(.0005,t+1.2);o.connect(g).connect(lp);o.start(t);o.stop(t+1.25)}}catch(e){}}
 function beep(f,d,type){if(!audio||muted)return;try{const o=audio.createOscillator(),g=audio.createGain();o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(.06,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
+/* ---------- arka plan müziği: oyun sırasında, kısık ve sakin (dosya yok, tarayıcıda üretilir) ----------
+   80 BPM, Cmaj7–Am7–Fmaj7–G6 döngüsü: yumuşak pad akorları, alçak bas ve seyrek pentatonik notalar. */
+const MUS={on:true,bus:null,out:null,next:0,step:0,want:false,last:67,VOL:.05};
+try{MUS.on=localStorage.getItem('ue_music')!=='0'}catch(e){}
+const CHORDS=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,64]],BASS=[48,45,41,43],PENTA=[67,69,72,74,76,79,81];
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function mNote(f,t,dur,type,peak,att){const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.setTargetAtTime(0,t+Math.max(att,dur-.4),.35);
+ o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+dur+1.6)}
+function musStep(t){const st=MUS.step%32,bar=st>>3,b=st&7,ch=CHORDS[bar];
+ if(b===0){ch.forEach((m,i)=>mNote(mf(m),t,3.1,'triangle',.05,.7));mNote(mf(ch[0])*1.003,t,3.1,'sine',.04,.9)}
+ if(b===0||b===4)mNote(mf(BASS[bar]),t,1.2,'sine',.16,.04);
+ if(b!==0&&Math.random()<.32){let i=PENTA.indexOf(MUS.last);if(i<0)i=2;i=Math.max(0,Math.min(PENTA.length-1,i+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));MUS.last=PENTA[i];mNote(mf(MUS.last),t,.9,'sine',.07,.015)}
+ MUS.step++}
+function musWant(){return !!(audio&&!muted&&MUS.on&&screen==='game'&&G&&!G.paused&&!document.hidden)}
+function musTick(){if(!audio)return;const w=musWant();
+ if(!MUS.out){try{MUS.out=audio.createGain();MUS.out.gain.value=0;const lp=audio.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;MUS.bus=audio.createGain();MUS.bus.connect(lp);lp.connect(MUS.out);MUS.out.connect(audio.destination)}catch(e){return}}
+ const t=audio.currentTime;if(w!==MUS.want){MUS.want=w;MUS.out.gain.cancelScheduledValues(t);MUS.out.gain.setTargetAtTime(w?MUS.VOL:0,t,w?.8:.25);if(w&&MUS.next<t)MUS.next=t+.1}
+ if(!w)return;while(MUS.next<t+.3){musStep(MUS.next);MUS.next+=.375}}
+function musVis(){if(document.hidden&&MUS.out&&audio){MUS.want=false;MUS.out.gain.cancelScheduledValues(audio.currentTime);MUS.out.gain.setValueAtTime(0,audio.currentTime)}}
+const NOTE_SVG='<svg viewBox="0 0 24 24"><path d="M9 17.5V6l10-2v11.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.6" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.6" fill="currentColor"/>';
+function renderMus(){$('musHome').innerHTML=NOTE_SVG+(MUS.on&&!muted?'':'<path d="M3 3l18 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>')+'</svg>';$('musHome').setAttribute('aria-pressed',MUS.on)}
 function unlockAudio(){if(!audio){try{audio=new (window.AudioContext||window.webkitAudioContext)()}catch(e){audio=null}}else if(audio.state==='suspended')audio.resume().catch(()=>{})}
 function dust(x,y,n,cols){for(let i=0;i<n;i++)parts.push({x:x+(Math.random()-.5)*20,y,vx:(Math.random()-.5)*160,vy:-Math.random()*120,l:.6+Math.random()*.4,c:cols?pick(cols):'rgba(255,255,255,.85)'})}
 function float(s,x,y,big){floats.push({s,x,y,t:0,big})}
@@ -762,7 +764,8 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.go));
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 try{muted=localStorage.getItem('ue_mute')==='1'}catch(e){}
 const SPK='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>',ON='<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',OFF='<path d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
-function renderSnd(){$('sndHome').innerHTML=SPK+(muted?OFF:ON)}
+function renderSnd(){$('sndHome').innerHTML=SPK+(muted?OFF:ON);renderMus()}
+$('musHome').onclick=()=>{MUS.on=!MUS.on;try{localStorage.setItem('ue_music',MUS.on?'1':'0')}catch(e){}unlockAudio();renderMus();toast(MUS.on?'Müzik açık':'Müzik kapalı')};
 $('sndHome').onclick=()=>{muted=!muted;try{localStorage.setItem('ue_mute',muted?'1':'0')}catch(e){}unlockAudio();renderSnd()};
 function getName(){return cleanName($('nameIn').value)}
 function localBest(){return loadLocal().map(clean).filter(Boolean).reduce((m,s)=>Math.max(m,s.score),0)}
@@ -777,12 +780,12 @@ function renderArenas(){const box=$('arenas');box.textContent='';
  $('heroTag').textContent=THEMES[theme].name}
 
 /* oyun başlat / bitir */
-const TIPS={owait:'Rakip zıplıyor. Senin sırtına binerse Sol/Sağ ile dayan!',rwait:'Rakip bekleniyor…',fwaitpick:'Başçı parmak seçiyor, eline dikkat!',fwait:'Rakip tahmin ediyor…',over:'',teacher:'Öğretmen geliyor! Hemen SAKLAN!',finger:'',freveal:'',aim:'Ok istediğin sırtın üstüne gelince ZIPLA! Sarı ok: arkadaşının üstü.',bal:'Topu yeşilde tut. Ok hangi yönü gösteriyorsa ona dokun ya da basılı tut!',hold:'Sırtına bindiler! Başının üstündeki topu yeşilde tut.',cwait:'Rakipler senin sırtına binmeye çalışacak.',intro:'',collapse:'',result:''};
+const TIPS={owait:'Rakip zıplıyor. Senin sırtına binerse dengede dur!',rwait:'Rakip bekleniyor…',fwaitpick:'Başçı parmak seçiyor, eline dikkat!',fwait:'Rakip tahmin ediyor…',over:'',teacher:'Öğretmen geliyor! Hemen SAKLAN!',finger:'',freveal:'',aim:'Ok istediğin sırtın üstüne gelince ZIPLA! Sarı ok: arkadaşının üstü.',bal:'Topu yeşilde tut. Ok hangi yönü gösteriyorsa o tarafa!',hold:'Sırtına bindiler! Başının üstündeki topu yeşilde tut.',cwait:'Rakipler senin sırtına binmeye çalışacak.',intro:'',collapse:'',result:''};
 function padMode(){if(!G)return;const duck=G.role==='duck',fing=G.state==='finger';$('fingers').hidden=!fing;document.querySelector('.ctrl').hidden=fing;
  if(fing)$('tip').textContent=duck?'Elin gölgesine dikkat! Kaç parmak?':'Başçı sensin: kaç parmak göstereceksin?';
  if(G.state==='freveal')$('tip').textContent=duck?'Bakalım bildin mi…':'Bakalım eşekler bilecek mi…';if(G.state in TIPS||G.state==='run'||G.state==='fly'){const t=TIPS[G.state];if(t!==undefined)$('tip').textContent=t||(G.banner?G.banner[1]:'')}
- const tch=G.state==='teacher';$('bJt').textContent=tch?'SAKLAN!':duck?'DAYAN':'ZIPLA';$('bJs').textContent=tch?'hemen bas':G.state==='aim'?'şimdi dokun':duck?'Sol / Sağ ile':'bekle';
- $('bJ').classList.toggle('on',G.state==='aim'||tch);const lr=G.state==='bal'||G.state==='hold';$('bL').classList.toggle('on',lr);$('bR').classList.toggle('on',lr)}
+ const tch=G.state==='teacher',lrt=(G.state==='bal'||G.state==='hold')&&tiltOn();$('bJt').textContent=tch?'SAKLAN!':lrt?(duck?'DAYAN':'DENGEDE KAL'):duck?'DAYAN':'ZIPLA';$('bJs').textContent=tch?'hemen bas':lrt?'telefonu sağa-sola eğ':G.state==='aim'?'şimdi dokun':duck?(tiltOn()?'telefonu eğ':'Sol / Sağ ile'):'bekle';
+ $('bJ').classList.toggle('on',G.state==='aim'||tch);const lr=G.state==='bal'||G.state==='hold';$('bL').classList.toggle('on',lr);$('bR').classList.toggle('on',lr);$('tiltHint').hidden=!(lr&&tiltOn())}
 const NOTE='';
 /* uygunsuz ad filtresi: herkese açık tabloda görünecek adlar için */
 const BAD_SUB=['orospu','yarrak','siktir','sikerim','sikeyim','sikiyim','amına','aminakoy','amınakoy','amcık','amcik','pezevenk','kahpe','yavşak','yavsak','gotveren','götveren','ibne','fuck','shit','bitch','nigger','nigga','whore','pussy','cunt','hitler','porno'];
@@ -795,13 +798,13 @@ function syncPlay(){const ok=nameOk(),b=$('playBtn');b.setAttribute('aria-disabl
 function nameError(){const i=$('nameIn'),n=$('homeNote');show('home');i.removeAttribute('aria-invalid');void i.offsetWidth;i.setAttribute('aria-invalid','true');
  n.textContent=badName(getName())?'Bu ad kullanılamaz, lütfen başka bir ad seç.':getName().length===1?'Adın en az 2 harf olmalı.':'Oyuna başlamak için önce oyuncu adını yazmalısın. Skorun bu adla sıralamaya geçecek.';n.classList.add('err');i.focus();buzz(40)}
 function needTerms(){if(typeof termsOk==='function'&&!termsOk()){$('terms').hidden=false;return true}return false}
-function startGame(){if(needTerms())return;
+function startGame(){if(needTerms())return;tiltStart();
  if(!nameOk())return nameError();const n=getName();
  unlockAudio();const T=THEMES[theme];
  G={score:0,lvl:1,lives:LIVES,name:n,t:0,mt:0,wins:0,cols:0,paused:false,combo:0,shake:0,best:localBest(),newB:[],
   mine:Array.from({length:SLOTS+1},()=>kid(pick(T.B),T.Bp)),cpu:Array.from({length:SLOTS+1},()=>kid(pick(T.A),T.Ap))};
  warm(G.mine);warm(G.cpu);parts=[];floats=[];closeSheets();show('game');newTurn('jump');hudKey='';
- try{if(innerHeight>innerWidth&&!localStorage.getItem('ue_rot')){localStorage.setItem('ue_rot','1');setTimeout(()=>toast('İpucu: telefonu yan çevir, oyun ekranı büyür'),600)}}catch(e){}stat('games');stat('arena_'+theme);
+ stat('games');stat('arena_'+theme);
 }
 function closeSheets(){$('shPause').hidden=true;$('shOver').hidden=true;$('shMatch').hidden=true}
 async function gameOver(){
@@ -820,22 +823,45 @@ function pauseGame(){if(!G||G.state==='over'||G.paused)return;
  $('pzT').textContent='Mola';$('pzP').textContent='Teneffüs bitmedi, istediğin zaman devam et.';$('resumeBtn').textContent='Devam et';$('quitBtn').textContent='Ana menü';
  G.paused=true;$('shPause').hidden=false;$('resumeBtn').focus()}
 $('pauseBtn').onclick=pauseGame;
-/* tam ekran: destekleyen telefonlarda (çoğu Android) oyunu tam ekran ve yatay açar */
+/* tam ekran: destekleyen telefonlarda (çoğu Android) oyunu tam ekran ve dikey açar */
 const fsOk=()=>!!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);
 if(fsOk())$('fsBtn').hidden=false;
 $('fsBtn').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();return}
- await document.documentElement.requestFullscreen({navigationUI:'hide'});try{await screen.orientation.lock('landscape')}catch(e){}}catch(e){toast('Tam ekran açılamadı. Telefonunu yan çevirirsen oyun ekranı büyür.')}};
+ await document.documentElement.requestFullscreen({navigationUI:'hide'});try{await screen.orientation.lock('portrait')}catch(e){}}catch(e){toast('Tam ekran açılamadı.')}};
 $('resumeBtn').onclick=()=>{if(G)G.paused=false;$('shPause').hidden=true};
 $('quitBtn').onclick=async()=>{$('shPause').hidden=true;if(G&&G.pvp){await leaveRoom(false);G=null;show('room');return}if(G&&G.score>0){stat('scoresum',G.score);await saveScore()}G=null;show('home')};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&!(G&&G.pvp))pauseGame()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!(G&&G.pvp))pauseGame();musVis()});
+/* telefon yan çevrilirse oyun durur (oyun yalnızca dikey) */
+const landQ=matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:540px)');
+const onLand=()=>{if(landQ.matches&&G&&!G.pvp)pauseGame()};landQ.addEventListener?landQ.addEventListener('change',onLand):landQ.addListener(onLand);
 
 /* ---------- döngü ---------- */
 /* denge: yeşil bölge seviye arttıkça daralır; bölge dışında 0,7 sn kalan düşer */
 const ZONE=()=>G.lvl===1?.45:Math.max(.28,.40-.008*(G.lvl-1)),OFFM=()=>G.lvl===1?.85:.65;
 const HOLD={L:0,R:0},HPUSH=2.4;
+/* ---------- eğim kontrolü: telefonu sağa-sola eğerek denge ----------
+   Yan eğim, yerçekimi vektöründen hesaplanır (telefon hangi açıyla tutulursa tutulsun tutarlı).
+   Her denge anının başında o anki tutuş "düz" kabul edilir (otomatik kalibrasyon). */
+const TILT={st:'idle',raw:0,f:null,ref:0,at:0,last:-9,full:16,dz:1.5,TP:3.4};
+function onOri(e){if(e.beta==null||e.gamma==null)return;const D=Math.PI/180,a=((screen.orientation&&screen.orientation.angle)||window.orientation||0);
+ let r=Math.asin(Math.max(-1,Math.min(1,Math.sin(e.gamma*D)*Math.cos(e.beta*D))))/D;if(((a%360)+360)%360===180)r=-r;TILT.raw=r;TILT.at=performance.now();if(TILT.st!=='on')TILT.st='on';syncCtrl()}
+async function tiltStart(){if(TILT.st==='on'||TILT.st==='asking')return;
+ if(!('DeviceOrientationEvent' in window)||!window.isSecureContext){TILT.st='none';return}
+ const C=window.DeviceOrientationEvent,t0=performance.now();TILT.st='asking';let denied=false;
+ if(!TILT.lis){window.addEventListener('deviceorientation',onOri);TILT.lis=true}
+ /* iOS izni dokunuşun içinde istenmeli; diğer tarayıcılarda veri gelip gelmediğine bakılır */
+ if(typeof C.requestPermission==='function'){try{denied=(await C.requestPermission())!=='granted'}catch(e){denied=true}}
+ setTimeout(()=>{if(TILT.at<t0&&TILT.st!=='on'){TILT.st=denied?'denied':'none';syncCtrl();if(denied)toast('Hareket izni verilmedi: Sol/Sağ düğmeleriyle oynayabilirsin.')}},2500)}
+const tiltOn=()=>TILT.st==='on'&&performance.now()-TILT.at<1200;
+function tiltPush(dt){if(!tiltOn())return 0;const now=clock;
+ TILT.f=TILT.f==null?TILT.raw:TILT.f+(TILT.raw-TILT.f)*(1-Math.exp(-dt/.08));
+ if(now-TILT.last>.25)TILT.ref=TILT.f;TILT.last=now;
+ let r=TILT.f-TILT.ref;r=Math.abs(r)<TILT.dz?0:r-Math.sign(r)*TILT.dz;return Math.max(-1,Math.min(1,r/TILT.full))}
+function syncCtrl(){const on=tiltOn()||TILT.st==='on';document.querySelector('.ctrl').classList.toggle('tilt',on);if(G)padMode()}
 function holdDir(){const now=performance.now(),l=HOLD.L&&now-HOLD.L>110,r=HOLD.R&&now-HOLD.R>110;return l&&!r?-1:r&&!l?1:0}
 function sway(dt,pl){const L=G.lvl,ek=L===1?.9:1,e=L===1?.7:1;G.av+=(G.ang*(4.5+.3*(L-1)+.3*pl)*ek+(Math.random()-.5)*(12+2*(L-1)+2*pl)*e)*dt;
  const d=holdDir();if(d){if(G.av*d<0)G.av*=Math.exp(-dt*7);G.av+=d*HPUSH*dt;G.kick=d*.12}
+ const tp=tiltPush(dt);if(tp){if(G.av*tp<0)G.av*=Math.exp(-dt*6*Math.abs(tp));G.av+=tp*TILT.TP*dt;G.kick=tp*.12}
  G.av*=.985;G.ang+=G.av*dt}
 function balTick(dt){const z=ZONE(),a=Math.abs(G.ang);if(a>z&&G.off===0)buzz(12);if(a>z)G.off+=dt;else G.off=Math.max(0,G.off-dt*1.5);if(a<z/2)G.cen+=dt;return a>=1||G.off>=OFFM()}
 function update(dt){
@@ -883,6 +909,7 @@ function drawDemo(){if(demo.T!==theme)demoCast();
  else{drawKid(J,tx,ty,'sit',ph>1.2&&ph<2.4?1:0,0);if(ph<1.1)cheer=1.4}}
 function drawLine(){ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=4;ctx.setLineDash([10,8]);ctx.beginPath();ctx.moveTo(LINE,GY+2);ctx.lineTo(LINE,GY+40);ctx.stroke();ctx.setLineDash([])}
 function draw(){
+ if(EXT>0){ctx.drawImage(bgc,0,0,bgc.width,2,0,-EXT-1,W,EXT+2);const g=ctx.createLinearGradient(0,-EXT,0,0);g.addColorStop(0,'rgba(20,22,28,.28)');g.addColorStop(1,'rgba(20,22,28,0)');ctx.fillStyle=g;ctx.fillRect(0,-EXT-1,W,EXT+1)}
  ctx.drawImage(bgc,0,0,W,H);
  if(!G){drawDemo();return}
  drawFans();drawLine();
@@ -980,11 +1007,11 @@ function hud(){if(!G||screen!=='game')return;
 const sizes=new Map();
 function fitC(c){const r=c.getBoundingClientRect();if(!r.width)return false;const d=Math.min(2,window.devicePixelRatio||1),w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return true}
 let last=performance.now();
-let CX=0,CW=W;
-function ovl(fn){ctx.save();const k=Math.min(1,(CW-24)/600);ctx.translate(CX+CW/2,0);ctx.scale(k,k);ctx.translate(-W/2,0);fn();ctx.restore()}
-function loop(n){const dt=Math.min(.05,Math.max(0,(n-last)/1000));last=n;update(dt);
+let CX=0,CW=W,EXT=0;
+function ovl(fn){ctx.save();const k=Math.min(1,(CW-24)/600);ctx.translate(CX+CW/2,-Math.min(EXT*.55,130));ctx.scale(k,k);ctx.translate(-W/2,0);fn();ctx.restore()}
+function loop(n){const dt=Math.min(.05,Math.max(0,(n-last)/1000));last=n;update(dt);musTick();
  const c=screen==='game'?cv:screen==='home'?pv:null;
- if(c&&fitC(c)){ctx=c.getContext('2d');if(c===cv){const A=c.width/c.height;CW=Math.max(VIEW1-VIEW0,Math.min(W,H*A));CX=clamp((VIEW0+VIEW1-CW)/2,0,W-CW)}else{CX=0;CW=W}const k=c.width/CW;ctx.setTransform(k,0,0,c.height/H,-CX*k,0);if(screen==='home'){const g=G;G=null;draw();G=g}else draw()}
+ if(c&&fitC(c)){ctx=c.getContext('2d');if(c===cv){const A=c.width/c.height;CW=Math.max(VIEW1-VIEW0,Math.min(W,H*A));CX=clamp((VIEW0+VIEW1-CW)/2,0,W-CW)}else{CX=0;CW=W}const k=c.width/CW;const ext=c===cv?Math.max(0,c.height/k-H):0;EXT=ext;ctx.setTransform(k,0,0,c===cv?k:c.height/H,-CX*k,ext*k);if(screen==='home'){const g=G;G=null;draw();G=g}else draw()}
  hud();requestAnimationFrame(loop)}
 
 
@@ -1044,7 +1071,7 @@ function startPvp(th,host){
  newTurnP(PV.host?'jump':'duck')}
 function newTurnP(role){G.turnNo++;G.lvl=Math.min(6,2+Math.floor((G.turnNo-1)/2));G.role=role;
  Object.assign(G,{load:Array(SLOTS).fill(0),stack:Array.from({length:SLOTS},()=>[]),jumper:0,ang:0,rot:0,collapsed:false,fallen:false,resOp:{},resMe:null,opJump:null,opPick:0,opGuess:0,fn:0,fg:0,pSlot:-1,state:'intro',t:0});
- G.banner=role==='jump'?['Sen atlıyorsun!','Takımınla aynı sırta bin, '+(PV.oppName||'rakibin')+' dayanamasın.']:['Sen eğiliyorsun!',(PV.oppName||'Rakibin')+' atlıyor. Binilen sırtta Sol/Sağ ile dayan.'];
+ G.banner=role==='jump'?['Sen atlıyorsun!','Takımınla aynı sırta bin, '+(PV.oppName||'rakibin')+' dayanamasın.']:['Sen eğiliyorsun!',(PV.oppName||'Rakibin')+' atlıyor. Binilen sırtta telefonu eğerek dayan.'];
  padMode()}
 function nextP(){G.x=START;G.y=GY-30;G.rot=0;G.ang=0;G.t=0;G.mt=Math.random()*2;G.pSlot=-1;G.resMe=null;G.state=isJ()?'aim':'owait';padMode()}
 function pvpPress(k,tap){
@@ -1096,8 +1123,8 @@ function pvpOverlay(){const s=G.state,t={owait:(PV.oppName||'Rakip')+' zıplamay
 /* oda ekranı düğmeleri */
 $('duoBtn').onclick=()=>{if(!nameOk())return nameError();show('room');renderRoom();roomCap().then(R=>{if(!R)$('rNote').textContent='Oda modu bu görünümde çalışmıyor. Claude hesabına giriş yapıp oyunu paylaşım bağlantısıyla açman gerekiyor.'})};
 $('roomBack').onclick=()=>show('home');
-$('rCreate').onclick=()=>{if(needTerms())return;let c='';const a=new Uint32Array(4);crypto.getRandomValues(a);for(const v of a)c+=CODE_CH[v%CODE_CH.length];joinRoom(c,true)};
-$('rJoin').onclick=()=>{if(needTerms())return;const c=$('rCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);if(c.length!==4){$('rNote').textContent='Oda kodu 4 karakter olmalı.';return}joinRoom(c,false)};
+$('rCreate').onclick=()=>{if(needTerms())return;tiltStart();let c='';const a=new Uint32Array(4);crypto.getRandomValues(a);for(const v of a)c+=CODE_CH[v%CODE_CH.length];joinRoom(c,true)};
+$('rJoin').onclick=()=>{if(needTerms())return;tiltStart();const c=$('rCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);if(c.length!==4){$('rNote').textContent='Oda kodu 4 karakter olmalı.';return}joinRoom(c,false)};
 $('rCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('rJoin').click()}});
 $('rLeave').onclick=()=>leaveRoom(false);
 $('rStart').onclick=()=>{if(PV.host&&PV.oppPeer)startPvp(theme,true)};
@@ -1110,7 +1137,7 @@ function holdBtn(el,k){el.addEventListener('pointerdown',e=>{e.preventDefault();
  ['pointerup','pointercancel','pointerleave'].forEach(t=>el.addEventListener(t,()=>{el.classList.remove('hit');if(k!=='J')HOLD[k]=0}));
  el.addEventListener('click',e=>e.preventDefault());el.addEventListener('contextmenu',e=>e.preventDefault())}
 holdBtn($('bL'),'L');holdBtn($('bR'),'R');holdBtn($('bJ'),'J');
-const cvP={};cv.addEventListener('pointerdown',e=>{e.preventDefault();const r=cv.getBoundingClientRect(),k=e.clientX-r.left<r.width/2?'L':'R';cvP[e.pointerId]=k;HOLD[k]=performance.now();press(k,true)});
+const cvP={};cv.addEventListener('pointerdown',e=>{e.preventDefault();if(tiltOn()){unlockAudio();press('J',true);return}const r=cv.getBoundingClientRect(),k=e.clientX-r.left<r.width/2?'L':'R';cvP[e.pointerId]=k;HOLD[k]=performance.now();press(k,true)});
 ['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,e=>{const k=cvP[e.pointerId];if(k){delete cvP[e.pointerId];if(!Object.values(cvP).includes(k))HOLD[k]=0}}));
 window.addEventListener('keyup',e=>{const k=e.key;if(k==='ArrowLeft'||k==='a'||k==='A')HOLD.L=0;else if(k==='ArrowRight'||k==='d'||k==='D')HOLD.R=0});
 window.addEventListener('blur',()=>{HOLD.L=HOLD.R=0});
