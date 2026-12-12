@@ -609,25 +609,37 @@ function ooo(){if(!audio||muted)return;try{const t=audio.currentTime,lp=audio.cr
  for(let i=0;i<6;i++){const o=audio.createOscillator(),g=audio.createGain(),f=200+Math.random()*80;o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.62,t+1.1);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.022,t+.15);g.gain.exponentialRampToValueAtTime(.0005,t+1.2);o.connect(g).connect(lp);o.start(t);o.stop(t+1.25)}}catch(e){}}
 function beep(f,d,type){if(!audio||muted)return;try{const o=audio.createOscillator(),g=audio.createGain();o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(.06,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
-/* ---------- arka plan müziği: oyun sırasında, kısık ve sakin (dosya yok, tarayıcıda üretilir) ----------
-   80 BPM, Cmaj7–Am7–Fmaj7–G6 döngüsü: yumuşak pad akorları, alçak bas ve seyrek pentatonik notalar. */
-const MUS={on:true,bus:null,out:null,next:0,step:0,want:false,last:67,VOL:.05};
+/* ---------- arka plan müziği: neşeli, oyun havası (dosya yok, tarayıcıda üretilir) ----------
+   112 BPM, C–G–Am–F döngüsü: zıplayan "um-pa" bas, kısa akor vuruşları, akılda kalan chiptune melodi,
+   hafif davul. Efektlerin altında kalacak kadar kısık. */
+const MUS={on:true,bus:null,out:null,next:0,step:0,want:false,VOL:.1,E:60/112/2};
 try{MUS.on=localStorage.getItem('ue_music')!=='0'}catch(e){}
-const CHORDS=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,64]],BASS=[48,45,41,43],PENTA=[67,69,72,74,76,79,81];
+const _=null;
+const PROG=[[48,[60,64,67]],[43,[59,62,67]],[45,[60,64,69]],[41,[60,65,69]],[48,[60,64,67]],[43,[59,62,67]],[41,[60,65,69]],[43,[59,62,65]]];
+const MEL=[[76,_,79,_,81,79,76,_],[74,_,79,_,83,81,79,_],[76,_,81,_,84,83,81,79],[77,76,74,_,72,_,_,_],
+           [76,_,79,_,81,79,76,_],[74,_,79,_,83,81,79,_],[81,_,77,_,79,77,76,74],[74,76,77,79,_,_,83,_]];
 const mf=m=>440*Math.pow(2,(m-69)/12);
-function mNote(f,t,dur,type,peak,att){const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.setTargetAtTime(0,t+Math.max(att,dur-.4),.35);
- o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+dur+1.6)}
-function musStep(t){const st=MUS.step%32,bar=st>>3,b=st&7,ch=CHORDS[bar];
- if(b===0){ch.forEach((m,i)=>mNote(mf(m),t,3.1,'triangle',.05,.7));mNote(mf(ch[0])*1.003,t,3.1,'sine',.04,.9)}
- if(b===0||b===4)mNote(mf(BASS[bar]),t,1.2,'sine',.16,.04);
- if(b!==0&&Math.random()<.32){let i=PENTA.indexOf(MUS.last);if(i<0)i=2;i=Math.max(0,Math.min(PENTA.length-1,i+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));MUS.last=PENTA[i];mNote(mf(MUS.last),t,.9,'sine',.07,.015)}
+function mTone(f,t,dur,type,peak,lp){const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+dur);
+ let n=o;if(lp){const fl=audio.createBiquadFilter();fl.type='lowpass';fl.frequency.value=lp;o.connect(fl);n=fl}
+ n.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+dur+.05)}
+function mHit(t,kind){if(kind==='kick'){const o=audio.createOscillator(),g=audio.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);
+  g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+.2);return}
+ const src=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();src.buffer=noise();
+ if(kind==='hat'){f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.04)}
+ else{f.type='bandpass';f.frequency.value=1900;f.Q.value=.8;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.12)}
+ src.connect(f);f.connect(g);g.connect(MUS.bus);src.start(t,Math.random()*1.5);src.stop(t+.15)}
+function musStep(t){const st=MUS.step%64,bar=st>>3,b=st&7,[root,ch]=PROG[bar],E=MUS.E,loop=Math.floor(MUS.step/64);
+ if(b%2===0)mTone(mf(b%4===0?root:root+7),t,E*1.6,'triangle',.34);
+ else ch.forEach(m=>mTone(mf(m),t,E*.7,'square',.022,1800));
+ const m=MEL[bar][b];if(m!=null&&!(loop%2===1&&bar<4&&b===6))mTone(mf(m),t,E*(MEL[bar][b+1]==null&&b<7?1.7:.95),'square',.07,2600);
+ if(b===0||b===4)mHit(t,'kick');if(b===2||b===6)mHit(t,'snare');if(b%2===1)mHit(t,'hat');
  MUS.step++}
 function musWant(){return !!(audio&&!muted&&MUS.on&&screen==='game'&&G&&!G.paused&&!document.hidden)}
 function musTick(){if(!audio)return;const w=musWant();
- if(!MUS.out){try{MUS.out=audio.createGain();MUS.out.gain.value=0;const lp=audio.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;MUS.bus=audio.createGain();MUS.bus.connect(lp);lp.connect(MUS.out);MUS.out.connect(audio.destination)}catch(e){return}}
- const t=audio.currentTime;if(w!==MUS.want){MUS.want=w;MUS.out.gain.cancelScheduledValues(t);MUS.out.gain.setTargetAtTime(w?MUS.VOL:0,t,w?.8:.25);if(w&&MUS.next<t)MUS.next=t+.1}
- if(!w)return;while(MUS.next<t+.3){musStep(MUS.next);MUS.next+=.375}}
+ if(!MUS.out){try{MUS.out=audio.createGain();MUS.out.gain.value=0;const lp=audio.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6000;MUS.bus=audio.createGain();MUS.bus.connect(lp);lp.connect(MUS.out);MUS.out.connect(audio.destination)}catch(e){return}}
+ const t=audio.currentTime;if(w!==MUS.want){MUS.want=w;MUS.out.gain.cancelScheduledValues(t);MUS.out.gain.setTargetAtTime(w?MUS.VOL:0,t,w?.5:.2);if(w&&MUS.next<t)MUS.next=t+.1}
+ if(!w)return;while(MUS.next<t+.3){musStep(MUS.next);MUS.next+=MUS.E}}
 function musVis(){if(document.hidden&&MUS.out&&audio){MUS.want=false;MUS.out.gain.cancelScheduledValues(audio.currentTime);MUS.out.gain.setValueAtTime(0,audio.currentTime)}}
 const NOTE_SVG='<svg viewBox="0 0 24 24"><path d="M9 17.5V6l10-2v11.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.6" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.6" fill="currentColor"/>';
 function renderMus(){$('musHome').innerHTML=NOTE_SVG+(MUS.on&&!muted?'':'<path d="M3 3l18 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>')+'</svg>';$('musHome').setAttribute('aria-pressed',MUS.on)}
@@ -842,7 +854,7 @@ const HOLD={L:0,R:0},HPUSH=2.4;
 /* ---------- eğim kontrolü: telefonu sağa-sola eğerek denge ----------
    Yan eğim, yerçekimi vektöründen hesaplanır (telefon hangi açıyla tutulursa tutulsun tutarlı).
    Her denge anının başında o anki tutuş "düz" kabul edilir (otomatik kalibrasyon). */
-const TILT={st:'idle',raw:0,f:null,ref:0,at:0,last:-9,full:16,dz:1.5,TP:3.4};
+const TILT={st:'idle',raw:0,f:null,ref:0,at:0,last:-9,full:12,dz:1.2,TP:4.2};
 function onOri(e){if(e.beta==null||e.gamma==null)return;const D=Math.PI/180,a=((screen.orientation&&screen.orientation.angle)||window.orientation||0);
  let r=Math.asin(Math.max(-1,Math.min(1,Math.sin(e.gamma*D)*Math.cos(e.beta*D))))/D;if(((a%360)+360)%360===180)r=-r;TILT.raw=r;TILT.at=performance.now();if(TILT.st!=='on')TILT.st='on';syncCtrl()}
 async function tiltStart(){if(TILT.st==='on'||TILT.st==='asking')return;
@@ -851,17 +863,17 @@ async function tiltStart(){if(TILT.st==='on'||TILT.st==='asking')return;
  if(!TILT.lis){window.addEventListener('deviceorientation',onOri);TILT.lis=true}
  /* iOS izni dokunuşun içinde istenmeli; diğer tarayıcılarda veri gelip gelmediğine bakılır */
  if(typeof C.requestPermission==='function'){try{denied=(await C.requestPermission())!=='granted'}catch(e){denied=true}}
- setTimeout(()=>{if(TILT.at<t0&&TILT.st!=='on'){TILT.st=denied?'denied':'none';syncCtrl();if(denied)toast('Hareket izni verilmedi: Sol/Sağ düğmeleriyle oynayabilirsin.')}},2500)}
+ setTimeout(()=>{if(TILT.at<t0&&TILT.st!=='on'){TILT.st=denied?'denied':'none';syncCtrl();toast(denied?'Hareket izni verilmedi: Sol/Sağ okları ile oynayabilirsin.':'Bu ekranda eğim sensörü kullanılamıyor (ör. Claude önizlemesi). Oklarla oyna; uygulamada telefonu eğerek oynanır.')}},2500)}
 const tiltOn=()=>TILT.st==='on'&&performance.now()-TILT.at<1200;
 function tiltPush(dt){if(!tiltOn())return 0;const now=clock;
- TILT.f=TILT.f==null?TILT.raw:TILT.f+(TILT.raw-TILT.f)*(1-Math.exp(-dt/.08));
+ TILT.f=TILT.f==null?TILT.raw:TILT.f+(TILT.raw-TILT.f)*(1-Math.exp(-dt/.05));
  if(now-TILT.last>.25)TILT.ref=TILT.f;TILT.last=now;
  let r=TILT.f-TILT.ref;r=Math.abs(r)<TILT.dz?0:r-Math.sign(r)*TILT.dz;return Math.max(-1,Math.min(1,r/TILT.full))}
 function syncCtrl(){const on=tiltOn()||TILT.st==='on';document.querySelector('.ctrl').classList.toggle('tilt',on);if(G)padMode()}
 function holdDir(){const now=performance.now(),l=HOLD.L&&now-HOLD.L>110,r=HOLD.R&&now-HOLD.R>110;return l&&!r?-1:r&&!l?1:0}
 function sway(dt,pl){const L=G.lvl,ek=L===1?.9:1,e=L===1?.7:1;G.av+=(G.ang*(4.5+.3*(L-1)+.3*pl)*ek+(Math.random()-.5)*(12+2*(L-1)+2*pl)*e)*dt;
  const d=holdDir();if(d){if(G.av*d<0)G.av*=Math.exp(-dt*7);G.av+=d*HPUSH*dt;G.kick=d*.12}
- const tp=tiltPush(dt);if(tp){if(G.av*tp<0)G.av*=Math.exp(-dt*6*Math.abs(tp));G.av+=tp*TILT.TP*dt;G.kick=tp*.12}
+ const tp=tiltPush(dt);if(tp){if(G.av*tp<0)G.av*=Math.exp(-dt*9*Math.abs(tp));G.av+=tp*TILT.TP*dt;G.kick=tp*.12}
  G.av*=.985;G.ang+=G.av*dt}
 function balTick(dt){const z=ZONE(),a=Math.abs(G.ang);if(a>z&&G.off===0)buzz(12);if(a>z)G.off+=dt;else G.off=Math.max(0,G.off-dt*1.5);if(a<z/2)G.cen+=dt;return a>=1||G.off>=OFFM()}
 function update(dt){
