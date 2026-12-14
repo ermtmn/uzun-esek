@@ -210,7 +210,8 @@ button{cursor:pointer}
 .hud .lv{font:800 20px "Baloo 2",sans-serif}
 .hud .role{font-weight:800;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--ink);color:var(--bg);margin-top:2px}
 .ic.lang{font:800 14px Nunito,sans-serif;letter-spacing:.02em}
-#sHome .bar .ic{width:40px;height:40px;border-radius:12px}#sHome .bar .ic svg{width:20px;height:20px}#sHome .bar{gap:6px}
+#sHome .bar .ic{width:36px;height:36px;border-radius:11px;flex:0 0 auto}#sHome .bar .ic svg{width:19px;height:19px}#sHome .bar{gap:5px}#sHome .bar .ic.lang{font-size:13px}
+#sHome .best{font-size:12px;padding:3px 8px;flex:0 0 auto}#sHome .logo{min-width:0;flex:1 1 auto}#sHome .logo h1{font-size:clamp(18px,5.3vw,36px)!important}
 .hud .mid{min-width:0}.hud .lv,.hud .role{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 @media (orientation:portrait) and (max-width:400px){.hud{gap:5px}.hud .ic{width:40px;height:40px;border-radius:12px}.hud .lv{font-size:16px}.hud .role{font-size:11px;padding:2px 8px}
  .hud .hearts{font-size:14px;letter-spacing:0}.hud .score{min-width:58px;font-size:20px;padding:2px 8px;border-radius:12px}}
@@ -260,7 +261,8 @@ button{cursor:pointer}
 
 <style>
 .ttl{font-size:34px;margin:4px 0 12px}
-.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs .chip{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;white-space:nowrap;text-align:center;font-size:clamp(12px,3.6vw,15px)}
 .chip{min-height:44px;padding:6px 16px;border-radius:999px;border:3px solid var(--line);background:var(--card);font-weight:800;box-shadow:0 3px 0 var(--line)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .lb{list-style:none;margin:0;padding:6px 14px}
