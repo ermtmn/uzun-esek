@@ -15,6 +15,11 @@ on:
         description: "iOS: TestFlight'a yükle"
         type: boolean
         default: true
+      runner:
+        description: "iOS Mac sunucusu (biri doluysa diğerini seç)"
+        type: choice
+        options: [macos-15-intel, macos-15, macos-26]
+        default: macos-15-intel
 
 # Elle başlatılan (iOS/TestFlight) çalıştırma, main'e yapılan yeni bir gönderimle iptal olmasın:
 # her olay türü ayrı sırada bekler; yalnızca aynı türden eski çalıştırma iptal edilir.
@@ -74,7 +79,7 @@ jobs:
 
   ios:
     if: github.event_name == 'workflow_dispatch'
-    runs-on: macos-15-intel  # arm64 (macos-15) kuyruğu dolu: iş 15 dk içinde sunucu bulamayıp iptal oluyordu
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}  # GitHub Mac kuyruğu bazen dolu: Run workflow ekranından başka sunucu seçilebilir
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
