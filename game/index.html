@@ -638,17 +638,52 @@ function drawFans(){if(fans.T!==theme)fanCast();const L=THEMES[theme].fans||[],c
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let NB=null;
 function noise(){if(NB)return NB;const n=audio.sampleRate*2,b=audio.createBuffer(1,n,audio.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return NB=b}
-/* seyirci tezahüratı: filtrelenmiş gürültü + titreşen ses düzeyi */
-function crowd(dur,vol){if(!audio||muted)return;try{const t=audio.currentTime,src=audio.createBufferSource();src.buffer=noise();src.loop=true;
- const bp=audio.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1100;bp.Q.value=.7;const g=audio.createGain(),am=audio.createGain(),lfo=audio.createOscillator(),ld=audio.createGain();
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.12);g.gain.setValueAtTime(vol,t+dur*.6);g.gain.exponentialRampToValueAtTime(.0005,t+dur);
- lfo.frequency.value=6+Math.random()*3;ld.gain.value=.35;lfo.connect(ld).connect(am.gain);am.gain.value=.75;
- src.connect(bp).connect(am).connect(g).connect(audio.destination);src.start(t);src.stop(t+dur);lfo.start(t);lfo.stop(t+dur)}catch(e){}}
-/* "Ooo!": aşağı kayan birkaç ses */
-function ooo(){if(!audio||muted)return;try{const t=audio.currentTime,lp=audio.createBiquadFilter();lp.type='lowpass';lp.frequency.value=650;lp.connect(audio.destination);
- for(let i=0;i<6;i++){const o=audio.createOscillator(),g=audio.createGain(),f=200+Math.random()*80;o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.62,t+1.1);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.022,t+.15);g.gain.exponentialRampToValueAtTime(.0005,t+1.2);o.connect(g).connect(lp);o.start(t);o.stop(t+1.25)}}catch(e){}}
-function beep(f,d,type){if(!audio||muted)return;try{const o=audio.createOscillator(),g=audio.createGain();o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(.06,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
+/* ---------- yumuşak ses efektleri (dosya yok, tarayıcıda üretilir) ----------
+   Hepsi tek bir yumuşatılmış hatta gider: sıkıştırıcı + alçak geçiren süzgeç, sert tepe yok. */
+let SFX=null;
+function sfx(){if(SFX)return SFX;const c=audio.createDynamicsCompressor(),lp=audio.createBiquadFilter(),g=audio.createGain();
+ c.threshold.value=-20;c.ratio.value=4;lp.type='lowpass';lp.frequency.value=4200;g.gain.value=2.4;c.connect(lp).connect(g).connect(audio.destination);return SFX=c}
+/* kısa, yumuşak tını: sinüs, yumuşak giriş ve sönüş */
+function beep(f,d,type){if(!audio||muted)return;try{const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain(),D=Math.max(.08,d);o.type='sine';o.frequency.value=f;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+D);o.connect(g).connect(sfx());o.start(t);o.stop(t+D+.02)}catch(e){}}
+/* iki notalı yumuşak zil: kazanınca yukarı, kaybedince aşağı */
+function chime(up){if(!audio||muted)return;(up?[523,784]:[392,311]).forEach((f,i)=>setTimeout(()=>beep(f,.35),i*130))}
+/* yere düşüş: boğuk, yumuşak "güp" */
+function thud(){if(!audio||muted)return;try{const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(55,t+.18);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+.25);o.connect(g).connect(sfx());o.start(t);o.stop(t+.28)}catch(e){}}
+/* kalabalık sesi: birkaç çocuk sesi, ünlü harf süzgeçleriyle.
+   'o' = hayıflanan "ooo", 'a' = şaşkın "aaa?" (ses yükselip iner) */
+const VOW={o:[[430,1],[880,.45],[2400,.12]],a:[[820,1],[1250,.55],[2700,.15]]};
+function vbus(kind,out,q,k){const bus=audio.createGain();for(const [f,a] of VOW[kind]){const bp=audio.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=q;const ga=audio.createGain();ga.gain.value=a*k;bus.connect(bp).connect(ga).connect(out)}return bus}
+function voices(kind,dur,vol){if(!audio||muted)return;try{const t=audio.currentTime,out=audio.createGain();out.gain.value=vol||1;out.connect(sfx());const bus=vbus(kind,out,6,2.2);
+ for(let i=0;i<7;i++){const o=audio.createOscillator(),g=audio.createGain(),vb=audio.createOscillator(),vd=audio.createGain(),f=210+Math.random()*140,st=t+Math.random()*.12,en=st+dur*(.8+Math.random()*.25);
+  o.type='sawtooth';vb.frequency.value=5+Math.random()*2;vd.gain.value=f*.025;vb.connect(vd).connect(o.frequency);
+  if(kind==='a'){o.frequency.setValueAtTime(f*.85,st);o.frequency.linearRampToValueAtTime(f*1.22,st+dur*.35);o.frequency.exponentialRampToValueAtTime(f*.8,en)}
+  else{o.frequency.setValueAtTime(f*1.08,st);o.frequency.exponentialRampToValueAtTime(f*.7,en)}
+  g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(.016,st+.14);g.gain.setValueAtTime(.016,st+dur*.45);g.gain.exponentialRampToValueAtTime(.0004,en);
+  o.connect(g).connect(bus);o.start(st);o.stop(en+.05);vb.start(st);vb.stop(en+.05)}}catch(e){}}
+function ooo(){voices('o',1.2,1)}
+function aaa(){voices('a',1.1,1)}
+/* kahkaha: birkaç çocuğun "ha-ha-ha"sı; kısa ses darbeleri, perde her darbede biraz düşer */
+function laugh(dur,vol){if(!audio||muted)return;try{const t0=audio.currentTime,out=audio.createGain();out.gain.value=vol||1;out.connect(sfx());const bus=vbus('a',out,5,2.4);
+ for(let k=0;k<4;k++){const o=audio.createOscillator(),g=audio.createGain(),f=280+Math.random()*150,st=t0+.05+k*.17+Math.random()*.1,rate=.13+Math.random()*.05;o.type='sawtooth';g.gain.value=0;
+  let t=st,n=0;while(t<t0+dur-.1){const ff=f*(1-n*.025);o.frequency.setValueAtTime(ff*1.06,t);o.frequency.exponentialRampToValueAtTime(ff*.92,t+rate*.7);
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.022*Math.max(.3,1-n*.04),t+.025);g.gain.exponentialRampToValueAtTime(.0005,t+rate*.75);t+=rate;n++}
+  o.connect(g).connect(bus);o.start(st);o.stop(t0+dur)}}catch(e){}}
+/* alkış: rastgele zamanlı kısa el çırpmaları (bir kez üretilip saklanır) */
+let CLAP=null;
+function clapBuf(){if(CLAP)return CLAP;const sr=audio.sampleRate,len=Math.floor(sr*2.6),b=audio.createBuffer(1,len,sr),d=b.getChannelData(0);
+ for(let c=0;c<22;c++){let t=Math.random()*.25;const per=.2+Math.random()*.12;while(t<2.5){const i0=Math.floor(t*sr),amp=.25+Math.random()*.35,dec=.004+Math.random()*.004;
+   for(let i=0;i<sr*.04&&i0+i<len;i++)d[i0+i]+=(Math.random()*2-1)*amp*Math.exp(-i/(sr*dec));t+=per*(.85+Math.random()*.3)}}
+ for(let i=0;i<len;i++)d[i]=Math.tanh(d[i]*.9)*.5;return CLAP=b}
+function applause(dur,vol){if(!audio||muted)return;try{const t=audio.currentTime,src=audio.createBufferSource(),bp=audio.createBiquadFilter(),g=audio.createGain();src.buffer=clapBuf();
+ bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.6;const D=Math.min(dur,2.5),v=vol||.5;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.15);g.gain.setValueAtTime(v,t+D*.55);g.gain.exponentialRampToValueAtTime(.0005,t+D);
+ src.connect(bp).connect(g).connect(sfx());src.start(t);src.stop(t+D)}catch(e){}}
+/* eski "tezahürat" çağrıları artık yumuşak alkış çalar */
+function crowd(dur,vol){applause(dur,Math.min(.6,(vol||.1)*4.5))}
+/* yıkılış: önce hayıflanan "ooo", ardından kahkahalar */
+function collapseSnd(){ooo();setTimeout(()=>laugh(1.9,1),380)}
 /* ---------- arka plan müziği: neşeli, oyun havası (dosya yok, tarayıcıda üretilir) ----------
    112 BPM, C–G–Am–F döngüsü: zıplayan "um-pa" bas, kısa akor vuruşları, akılda kalan chiptune melodi,
    hafif davul. Efektlerin altında kalacak kadar kısık. */
@@ -786,7 +821,7 @@ function tumble(t,o){let x=o.x,y=o.y,vx=o.vx,vy=o.vy,w=o.w,r=o.r||0,hit=-1,groun
 const hsh=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
 function fallStart(kind){const d=kind==='bal'?(Math.sign(G.ang)||1):kind==='wall'?-1:1;
  G.fo=kind==='wall'?{x:G.x,y:G.y,vx:-150,vy:-120,w:-6.5}:kind==='short'?{x:G.x,y:G.y-6,vx:90,vy:-60,w:4.2}:{x:G.x,y:G.y,vx:d*120,vy:-170,w:d*6};G.fhit=false;G.rot=0}
-function fall(why,kind){fallStart(kind||'bal');cheer=1;G.fallen=true;ooo();if(G.role==='jump')G.combo=0;G.state='fall';G.t=0;G.why=why;padMode();beep(160,.4,'sawtooth')}
+function fall(why,kind){fallStart(kind||'bal');cheer=1;G.fallen=true;ooo();if(G.role==='jump')G.combo=0;G.state='fall';G.t=0;G.why=why;padMode()}
 function land(){const lx=G.lx,jump=G.role==='jump';
  if(lx>FRONT){G.x=FRONT+8;return fall(jump?TX('Yastığa tosladın, yere düştün!'):TX('Atlayan yastığa tosladı!'),'wall')}
  const i=Math.floor((FRONT-lx)/SW);
@@ -810,15 +845,15 @@ function pickFinger(n){if(G&&G.pvp)return pvpPick(n);if(!G||G.state!=='finger'||
  if(G.role==='jump'){G.fn=n;G.fg=Math.random()<.3+.02*Math.min(G.lvl,10)?n:pick([1,2,3,4,5].filter(x=>x!==n))}else G.fg=n;
  G.state='freveal';G.t=0;padMode();beep(440,.08)}
 function fingerResult(){const ok=G.fg===G.fn,L=G.lvl;
- if(G.role==='jump'){if(!ok){const p=600*L;G.score+=p;crowd(1.4,.1);endTurn(true,TX('Eşekler bilemedi, ayakta kalan devam eder! +')+p)}else{ooo();endTurn(false,TX('Eşekler parmağı bildi! Bu sefer eğilme sırası sizde.'))}}
- else{if(ok){const p=800*L;G.score+=p;stat('parmak');crowd(1.4,.1);endTurn(true,TX('Parmağı bildin! Artık atlama sırası sizde. +')+p)}else{ooo();endTurn(false,TX('Bilemedin, eğilmeye devam! Can kaybetmedin.'),true)}}}
-function collapse(){cheer=3;G.collapsed=true;G.shake=.7;buzz([60,40,140]);if(G.role==='jump'){crowd(2.2,.13);stat('col');if(G.stack[G.slot]&&G.stack[G.slot].length>=5)stat('stack5')}else ooo();G.state='collapse';G.t=0;padMode();
- for(let i=0;i<SLOTS;i++)dust(slotX(i),GY-10,8,['#d9c7a7','#fff','#bfae8f']);beep(120,.6,'sawtooth');
+ if(G.role==='jump'){if(!ok){const p=600*L;G.score+=p;applause(2.2,.4);endTurn(true,TX('Eşekler bilemedi, ayakta kalan devam eder! +')+p)}else{aaa();endTurn(false,TX('Eşekler parmağı bildi! Bu sefer eğilme sırası sizde.'))}}
+ else{if(ok){const p=800*L;G.score+=p;stat('parmak');applause(2.2,.4);endTurn(true,TX('Parmağı bildin! Artık atlama sırası sizde. +')+p)}else{aaa();endTurn(false,TX('Bilemedin, eğilmeye devam! Can kaybetmedin.'),true)}}}
+function collapse(){cheer=3;G.collapsed=true;G.shake=.7;buzz([60,40,140]);collapseSnd();if(G.role==='jump'){stat('col');if(G.stack[G.slot]&&G.stack[G.slot].length>=5)stat('stack5')}G.state='collapse';G.t=0;padMode();
+ for(let i=0;i<SLOTS;i++)dust(slotX(i),GY-10,8,['#d9c7a7','#fff','#bfae8f']);thud();
  buzz([30,40,60]);if(G.role==='jump'){G.cols++;const b=1000*G.lvl+300*G.lvl*(TEAM-G.jumper-1);G.score+=b;float(TX('YIKILDI! +')+b,W/2,170,1);
   for(let n=0;n<60;n++)parts.push({x:W/2,y:120,vx:(Math.random()-.5)*500,vy:-Math.random()*300,l:1.6,c:pick(['#e8412b','#ffd23f','#3cc6b8','#4a90d9','#fff'])})}
  else float(TX('YIKILDIN!'),W/2,170,1)}
 function endTurn(win,msg,keep){G.state='result';G.t=0;G.win=win;G.why=msg;if(win){G.wins++;cheer=2.5;stat('win')}
- if(!win&&!keep)G.lives--;G.banner=[win?TX('Turu kazandınız!'):TX('Turu kaybettiniz'),msg];padMode();beep(win?880:200,.3,'triangle')}
+ if(!win&&!keep)G.lives--;G.banner=[win?TX('Turu kazandınız!'):TX('Turu kaybettiniz'),msg];padMode();chime(win)}
 function nextTurn(){if(G.lives<=0)return gameOver();if(G.win){G.lvl++;stat('lvl',G.lvl);if(G.lives===LIVES)stat('flawless',G.lvl)}newTurn(G.win?'jump':'duck',G.role)}
 
 
@@ -935,7 +970,7 @@ function sway(dt,pl){const L=G.lvl,m=EZ(L),ek=(L===1?.9:1)*m,e=(L===1?.7:1)*m;G.
  const tp=tiltPush(dt);if(tp){if(G.av*tp<0)G.av*=Math.exp(-dt*9*Math.abs(tp));G.av+=tp*TILT.TP*dt;G.kick=tp*.12}
  G.av*=.985;G.ang+=G.av*dt}
 function balTick(dt){const z=ZONE(),a=Math.abs(G.ang);if(a>z&&G.off===0)buzz(12);if(a>z)G.off+=dt;else G.off=Math.max(0,G.off-dt*1.5);if(a<z/2)G.cen+=dt;return a>=1||G.off>=OFFM()}
-function fallTick(){const p=tumble(G.t,G.fo);G.x=p.x;G.y=p.y;G.rot=p.r;if(p.hit>=0&&!G.fhit&&G.t>=p.hit){G.fhit=true;G.shake=.25;buzz(30);dust(G.x,GY-4,12,['#d9c7a7','#fff','#bfae8f']);beep(90,.12,'triangle')}}
+function fallTick(){const p=tumble(G.t,G.fo);G.x=p.x;G.y=p.y;G.rot=p.r;if(p.hit>=0&&!G.fhit&&G.t>=p.hit){G.fhit=true;G.shake=.25;buzz(30);dust(G.x,GY-4,12,['#d9c7a7','#fff','#bfae8f']);thud()}}
 function update(dt){
  for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;p.l-=dt}parts=parts.filter(p=>p.l>0);
  for(const f of floats)f.t+=dt;floats=floats.filter(f=>f.t<1.6);clock+=dt;cheer=Math.max(0,cheer-dt);
@@ -1166,10 +1201,10 @@ function pFall(why,kind){fallStart(kind||'bal');G.fallen=true;G.state='fall';G.t
 function myRes(ok){G.resMe={ok,at:ok?9:G.t};pvSend({k:'res',tn:G.turnNo,j:G.jumper,ok,at:G.resMe.at});G.state='rwait';G.t=0;padMode()}
 function resolveP(){const op=G.resOp[G.turnNo+':'+G.jumper],jr=isJ()?G.resMe:op,dr=isJ()?op:G.resMe;
  if(!jr.ok&&(dr.ok||jr.at<=dr.at)){const n=G.stack[G.slot].length-1;G.stack[G.slot].pop();G.x=slotX(G.slot)-4-n*11;G.y=BACK-2-n*13;fallStart('bal');G.fallen=true;G.state='fall';G.t=0;G.why=TX('Atlayan dengesini kaybedip düştü!');G.after=false;ooo();padMode();return}
- if(!dr.ok){G.collapsed=true;G.state='collapse';G.t=0;G.shake=.7;cheer=3;crowd(2,.12);buzz([60,40,140]);for(let i=0;i<SLOTS;i++)dust(slotX(i),GY-10,8,['#d9c7a7','#fff','#bfae8f']);float(TX('YIKILDI!'),W/2,170,1);padMode();return}
+ if(!dr.ok){G.collapsed=true;G.state='collapse';G.t=0;G.shake=.7;cheer=3;collapseSnd();buzz([60,40,140]);for(let i=0;i<SLOTS;i++)dust(slotX(i),GY-10,8,['#d9c7a7','#fff','#bfae8f']);float(TX('YIKILDI!'),W/2,170,1);padMode();return}
  G.jumper++;if(G.jumper>=TEAM){G.state=isJ()?'finger':'fwaitpick';G.t=0;G.glimpse=.4;beep(520,.12,'triangle')}else{G.state='pause';G.t=0}padMode()}
 function endTurnP(jWin,msg){const my=isJ()===jWin;if(my)G.myW++;else G.opW++;G.nextRole=my?'jump':'duck';
- G.state='result';G.t=0;G.win=my;G.banner=[my?TX('Turu sen aldın!'):TX('Turu ')+(PV.oppName||TX('rakip'))+TX(' aldı'),msg+TX('  Skor: ')+G.myW+' – '+G.opW];cheer=my?2.5:0;beep(my?880:200,.3,'triangle');padMode()}
+ G.state='result';G.t=0;G.win=my;G.banner=[my?TX('Turu sen aldın!'):TX('Turu ')+(PV.oppName||TX('rakip'))+TX(' aldı'),msg+TX('  Skor: ')+G.myW+' – '+G.opW];cheer=my?2.5:0;chime(my);padMode()}
 function matchOver(){G.state='over';padMode();const win=G.myW>G.opW;
  $('mTitle').textContent=win?TX('Maçı kazandın!'):TX('Maçı ')+(PV.oppName||TX('rakip'))+TX(' kazandı');$('mScore').textContent=G.myW+' – '+G.opW;
  $('mNote').textContent=PV.opRe?TX('Rakip rövanş istiyor!'):'';$('mRematch').disabled=false;$('mRematch').textContent=TX('Rövanş');$('shMatch').hidden=false;if(win)crowd(2,.12)}
@@ -1189,7 +1224,7 @@ function pvpUpdate(dt){const s=G.state,L=G.lvl;
  else if(s==='fwaitpick'){if(G.opPick){G.fn=G.opPick;G.opPick=0;G.state='finger';G.t=0;padMode()}}
  else if(s==='fwait'){if(G.opGuess){G.fg=G.opGuess;G.opGuess=0;G.state='freveal';G.t=0;padMode()}}
  else if(s==='finger'&&G.t>10)pvpPick(1+Math.floor(Math.random()*5));
- else if(s==='freveal'&&G.t>2)endTurnP(G.fg!==G.fn,G.fg===G.fn?TX('Eğilen parmağı bildi!'):TX('Eğilen parmağı bilemedi!'));
+ else if(s==='freveal'&&G.t>2){G.fg===G.fn?applause(2.2,.4):aaa();endTurnP(G.fg!==G.fn,G.fg===G.fn?TX('Eğilen parmağı bildi!'):TX('Eğilen parmağı bilemedi!'))}
  else if(s==='result'&&G.t>2.6){if(G.myW>=3||G.opW>=3)matchOver();else newTurnP(G.nextRole)}}
 function pvpOverlay(){const s=G.state,t={owait:(PV.oppName||TX('Rakip'))+TX(' zıplamaya hazırlanıyor…'),rwait:TX('Rakip bekleniyor…'),fwaitpick:TX('Başçı parmak seçiyor…'),fwait:(PV.oppName||TX('Rakip'))+TX(' tahmin ediyor…')}[s];
  if(t)ovl(()=>{rr(W/2-220,26,440,46,16,'rgba(20,22,28,.7)');txt(t,W/2,57,22,'#fff','center')})
