@@ -6,7 +6,8 @@
   "ios": {
     "contentInset": "never",
     "backgroundColor": "#ffd23f",
-    "limitsNavigationsToAppBoundDomains": false
+    "limitsNavigationsToAppBoundDomains": false,
+    "scrollEnabled": false
   },
   "android": {
     "backgroundColor": "#ffd23f"

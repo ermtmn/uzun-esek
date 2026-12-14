@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ffd23f">
 <title>Uzun Eşek</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -17,7 +17,8 @@
    LAYOUT: tek sütun uygulama kabuğu (100dvh), dikeyde kontroller altta, yatay telefonda sahne tam ekran. */
 :root{color-scheme:light dark;--bg:light-dark(#ffd23f,#14161b);--ink:light-dark(#1f2430,#f4f1e6);--card:light-dark(#fffaf0,#22252d);--line:light-dark(#1f2430,#3a3f4a);--red:#e8412b;--teal:#3cc6b8;--mut:light-dark(#5b5f6a,#a9adb8);--sh:0 5px 0 var(--line)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
 html,body{height:100%}
 body{margin:0;background:light-dark(#f2c21f,#0d0e12);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
 h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
@@ -306,7 +307,6 @@ button{cursor:pointer}
   <div class="tabs">
     <button class="chip" id="tWeek" aria-pressed="true">Bu hafta</button>
     <button class="chip" id="tAll" aria-pressed="false">Tüm zamanlar</button>
-    <button class="chip" id="tMine" aria-pressed="false">Bu cihaz</button>
   </div>
   <p class="note mut" id="lbSub" style="margin:-4px 2px 8px"></p>
   <div class="card"><ol class="lb" id="lb"></ol></div>
@@ -330,7 +330,7 @@ button{cursor:pointer}
 </section>
 
 <style>
-.tabbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:3px solid var(--line);background:var(--card)}
+.tabbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:3px solid var(--line);background:var(--card)}
 .tab{min-height:54px;border:0;background:none;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:13px;gap:2px}
 .tab svg{width:24px;height:24px}
 .tab[aria-current=page]{background:var(--bg);box-shadow:inset 0 0 0 3px var(--line)}
@@ -349,8 +349,9 @@ button{cursor:pointer}
 @keyframes fade{from{opacity:0}}
 </style>
 <nav class="tabbar" id="tabbar">
-  <button class="tab" data-go="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>Oyna</button>
   <button class="tab" data-go="board"><svg viewBox="0 0 24 24"><path d="M4 20V11h4v9zm6 0V5h4v15zm6 0v-6h4v6z" fill="currentColor"/></svg>Sıralama</button>
+  <button class="tab" data-go="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>Oyna</button>
+  <button class="tab" data-go="online"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9s1.2-6.4 3.8-9z" fill="none" stroke="currentColor" stroke-width="2"/></svg>Online</button>
   <button class="tab" data-go="how"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6V14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.4" fill="currentColor"/></svg>Kurallar</button>
 </nav>
 
@@ -606,8 +607,8 @@ function drawKid(k,hx,hy,pose,ph,rot,flip,mood){
  else if(pose==='stand'||pose==='hold')key=mood==='oh'?'standoh':pose;
  const e=spr(k,key);if(!e.c)return;
  ctx.save();ctx.translate(hx,hy);if(flip)ctx.scale(-1,1);if(rot)ctx.rotate(rot);ctx.drawImage(e.c,VBK.x,VBK.y,VBK.w,VBK.h);ctx.restore()}
-function drawBent(x,k,sw,rot){const e=spr(k,rot?'bentoh':'bent');if(!e.c)return;
- ctx.save();if(rot){ctx.translate(x-20,GY);ctx.rotate(rot);ctx.translate(20-x,-GY)}else shadowAt(x-18,30);
+function drawBent(x,k,sw,rot,drop){const e=spr(k,rot?'bentoh':'bent');if(!e.c)return;
+ ctx.save();if(rot){ctx.translate(x-20,GY+(drop||0)*.35);ctx.rotate(rot);ctx.translate(20-x,-GY)}else shadowAt(x-18,30);
  const s=Math.max(-4,Math.min(10,sw||0));ctx.drawImage(e.c,x+VBB.x,GY+VBB.y+s,VBB.w,VBB.h-s);ctx.restore()}
 
 /* ---------- oyun durumu ---------- */
@@ -758,11 +759,25 @@ function press(k,tap){
  if(G.state==='aim'){if((k!=='J'&&!tap)||G.t<.35)return;cheer=Math.max(cheer,.6);G.lx=AIM0+meter()*AIMR;G.state='run';G.t=0;padMode();beep(520,.08)}
  else if((G.state==='bal'||G.state==='hold')&&k!=='J'){{const d=k==='L'?-1:1;if(G.av*d<0)G.av*=.25;G.av+=d*0.30;G.ang+=d*0.02;G.kick=d*0.12}beep(k==='L'?380:440,.04,'triangle')}
 }
-function fall(why){cheer=1;G.fallen=true;ooo();if(G.role==='jump')G.combo=0;G.state='fall';G.t=0;G.why=why;padMode();beep(160,.4,'sawtooth')}
+/* ---------- gerçekçi düşüş: yerçekimi, takla, yere çarpma, sekme ve kayma ----------
+   o={x,y,vx,vy,w}: başlangıç. Zamanın saf fonksiyonu (her karede baştan hesaplanır, kare hızından bağımsız). */
+const GRAV=1500;
+function tumble(t,o){let x=o.x,y=o.y,vx=o.vx,vy=o.vy,w=o.w,r=o.r||0,hit=-1,ground=false;const dt=1/120,n=Math.min(600,Math.ceil(t/dt));
+ const gyOf=r=>{const c=Math.cos(r);return GY-10-20*Math.max(0,c)-42*Math.max(0,-c)};
+ for(let i=0;i<n;i++){const gy=gyOf(r);
+  if(!ground){vy+=GRAV*dt;x+=vx*dt;y+=vy*dt;r+=w*dt;
+   if(y>=gy){y=gy;if(hit<0)hit=i*dt;if(vy>260){vy=-vy*.3;vx*=.6;w*=.45}else{ground=true;vy=0}}}
+  else{const tgt=Math.round(r/(Math.PI/2))*(Math.PI/2),side=Math.abs(Math.cos(tgt))<.5?tgt:tgt+(r>tgt?Math.PI/2:-Math.PI/2);
+   r+=(side-r)*(1-Math.exp(-dt*9));vx*=Math.exp(-dt*5);x+=vx*dt;y+=(gyOf(r)-y)*(1-Math.exp(-dt*14))}}
+ return{x,y,r,hit}}
+const hsh=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
+function fallStart(kind){const d=kind==='bal'?(Math.sign(G.ang)||1):kind==='wall'?-1:1;
+ G.fo=kind==='wall'?{x:G.x,y:G.y,vx:-150,vy:-120,w:-6.5}:kind==='short'?{x:G.x,y:G.y-6,vx:90,vy:-60,w:4.2}:{x:G.x,y:G.y,vx:d*120,vy:-170,w:d*6};G.fhit=false;G.rot=0}
+function fall(why,kind){fallStart(kind||'bal');cheer=1;G.fallen=true;ooo();if(G.role==='jump')G.combo=0;G.state='fall';G.t=0;G.why=why;padMode();beep(160,.4,'sawtooth')}
 function land(){const lx=G.lx,jump=G.role==='jump';
- if(lx>FRONT){G.x=FRONT+8;return fall(jump?TX('Yastığa tosladın, yere düştün!'):TX('Atlayan yastığa tosladı!'))}
+ if(lx>FRONT){G.x=FRONT+8;return fall(jump?TX('Yastığa tosladın, yere düştün!'):TX('Atlayan yastığa tosladı!'),'wall')}
  const i=Math.floor((FRONT-lx)/SW);
- if(i>=SLOTS){G.y=GY-30;return fall(jump?TX('Kısa kaldın, ayağın yere değdi!'):TX('Atlayan kısa kaldı, yere değdi!'))}
+ if(i>=SLOTS){G.y=GY-30;return fall(jump?TX('Kısa kaldın, ayağın yere değdi!'):TX('Atlayan kısa kaldı, yere değdi!'),'short')}
  const perfect=Math.abs(lx-(slotX(i)-5))<11,w=1+(perfect?.4:0);
  G.stack[i].push(G.jumper);G.load[i]+=w;G.slot=i;G.w=w;cheer=1.2;buzz(15);dust(slotX(i),BACK,10);beep(660,.1);
  if(jump){const n=G.stack[i].length;G.combo=perfect?(G.combo||0)+1:0;const mult=Math.max(1,Math.min(G.combo,5)),pts=(50+(n-1)*120+(perfect?60:0))*G.lvl*mult;G.score+=pts;
@@ -770,9 +785,9 @@ function land(){const lx=G.lx,jump=G.role==='jump';
   if(perfect){stat('perf');stat('seri',G.combo);crowd(.6,.05)}if(n>=5)stat('stack5');
   float((G.combo>=2?TX('Seri x')+mult+'! ':'')+(n>1?TX('Üst üste ')+n+'! ':'')+(perfect&&G.combo<2?TX('Tam oturdu! '):'')+'+'+pts,slotX(i),BACK-60-n*14);
   if(G.load[i]>=G.str[i])return collapse();
-  G.state='bal';G.t=0;G.ang=0;G.off=0;G.cen=0;G.av=(Math.random()<.5?-1:1)*(.6+Math.random()*.3);padMode()}
+  G.state='bal';G.t=0;G.ang=0;G.off=0;G.cen=0;G.av=(.4+.6*EZ(G.lvl))*(Math.random()<.5?-1:1)*(.6+Math.random()*.3);padMode()}
  else{G.pL=Math.max(.3,pLoad());if(G.load[G.pSlot]===0)float(TX('Sıra sallandı, dayan!'),slotX(G.pSlot),BACK-70);
-  G.holdDur=1.6+.1*G.pL;G.state='hold';G.t=0;G.ang=0;G.off=0;G.cen=0;G.av=(Math.random()<.5?-1:1)*(.6+Math.random()*.3+.1*G.pL);padMode()}
+  G.holdDur=1.6+.1*G.pL;G.state='hold';G.t=0;G.ang=0;G.off=0;G.cen=0;G.av=(.4+.6*EZ(G.lvl))*(Math.random()<.5?-1:1)*(.6+Math.random()*.3+.1*G.pL);padMode()}
 }
 function afterLanding(){G.jumper++;if(G.jumper>=TEAM)startFinger();else{G.state='pause';G.t=0;padMode()}}
 /* "Uzun eşek, kaç parmak?" */
@@ -797,8 +812,8 @@ function nextTurn(){if(G.lives<=0)return gameOver();if(G.win){G.lvl++;stat('lvl'
 /* ---------- uygulama ekranları ---------- */
 const scr={home:$('sHome'),game:$('sGame'),board:$('sBoard'),how:$('sHow'),room:$('sRoom')};
 function show(name){if(name==='home'&&screen==='game'&&!G){$('nameIn').value='';syncPlay()}screen=name;for(const [k,el] of Object.entries(scr))el.hidden=k!==name;$('tabbar').hidden=name==='game';
- document.querySelectorAll('.tab').forEach(t=>t.dataset.go===(name==='room'?'home':name)?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'));if(name==='board')renderLb();if(name==='home'){renderBest();renderDaily();renderBadges()}}
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.go));
+ document.querySelectorAll('.tab').forEach(t=>t.dataset.go===(name==='room'?'online':name)?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'));if(name==='board')renderLb();if(name==='home'){renderBest();renderDaily();renderBadges()}}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{if(t.dataset.go!=='online')return show(t.dataset.go);if(!nameOk()){show('home');return nameError()}$('duoBtn').click()});
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 try{muted=localStorage.getItem('ue_mute')==='1'}catch(e){}
 const SPK='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>',ON='<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',OFF='<path d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
@@ -875,12 +890,14 @@ const onLand=()=>{if(landQ.matches&&G&&!G.pvp)pauseGame()};landQ.addEventListene
 
 /* ---------- döngü ---------- */
 /* denge: yeşil bölge seviye arttıkça daralır; bölge dışında 0,7 sn kalan düşer */
-const ZONE=()=>G.lvl===1?.45:Math.max(.28,.40-.008*(G.lvl-1)),OFFM=()=>G.lvl===1?.85:.65;
-const HOLD={L:0,R:0},HPUSH=2.4;
+/* zorluk çarpanı: 1. seviye eskisinin %30'u (%70 daha kolay), sonra yavaşça artar, ~10. seviyede eski zorluğa ulaşır */
+const EZ=L=>L===1?.3:Math.min(1,.3+.075*(L-1));
+const ZONE=()=>G.lvl===1?.56:Math.max(.30,.50-.012*(G.lvl-1)),OFFM=()=>G.lvl===1?1.3:G.lvl<=5?.95:.75;
+const HOLD={L:0,R:0},HPUSH=3;
 /* ---------- eğim kontrolü: telefonu sağa-sola eğerek denge ----------
    Yan eğim, yerçekimi vektöründen hesaplanır (telefon hangi açıyla tutulursa tutulsun tutarlı).
    Her denge anının başında o anki tutuş "düz" kabul edilir (otomatik kalibrasyon). */
-const TILT={st:'idle',raw:0,f:null,ref:0,at:0,last:-9,full:12,dz:1.2,TP:4.2};
+const TILT={st:'idle',raw:0,f:null,ref:0,at:0,last:-9,full:9,dz:.8,TP:5.5};
 function onOri(e){if(e.beta==null||e.gamma==null)return;const D=Math.PI/180,a=((screen.orientation&&screen.orientation.angle)||window.orientation||0);
  let r=Math.asin(Math.max(-1,Math.min(1,Math.sin(e.gamma*D)*Math.cos(e.beta*D))))/D;if(((a%360)+360)%360===180)r=-r;TILT.raw=r;TILT.at=performance.now();if(TILT.st!=='on')TILT.st='on';syncCtrl()}
 async function tiltStart(){if(TILT.st==='on'||TILT.st==='asking')return;
@@ -897,11 +914,12 @@ function tiltPush(dt){if(!tiltOn())return 0;const now=clock;
  let r=TILT.f-TILT.ref;r=Math.abs(r)<TILT.dz?0:r-Math.sign(r)*TILT.dz;return Math.max(-1,Math.min(1,r/TILT.full))}
 function syncCtrl(){const on=tiltOn()||TILT.st==='on';document.querySelector('.ctrl').classList.toggle('tilt',on);if(G)padMode()}
 function holdDir(){const now=performance.now(),l=HOLD.L&&now-HOLD.L>110,r=HOLD.R&&now-HOLD.R>110;return l&&!r?-1:r&&!l?1:0}
-function sway(dt,pl){const L=G.lvl,ek=L===1?.9:1,e=L===1?.7:1;G.av+=(G.ang*(4.5+.3*(L-1)+.3*pl)*ek+(Math.random()-.5)*(12+2*(L-1)+2*pl)*e)*dt;
+function sway(dt,pl){const L=G.lvl,m=EZ(L),ek=(L===1?.9:1)*m,e=(L===1?.7:1)*m;G.av+=(G.ang*(4.5+.3*(L-1)+.3*pl)*ek+(Math.random()-.5)*(12+2*(L-1)+2*pl)*e)*dt;
  const d=holdDir();if(d){if(G.av*d<0)G.av*=Math.exp(-dt*7);G.av+=d*HPUSH*dt;G.kick=d*.12}
  const tp=tiltPush(dt);if(tp){if(G.av*tp<0)G.av*=Math.exp(-dt*9*Math.abs(tp));G.av+=tp*TILT.TP*dt;G.kick=tp*.12}
  G.av*=.985;G.ang+=G.av*dt}
 function balTick(dt){const z=ZONE(),a=Math.abs(G.ang);if(a>z&&G.off===0)buzz(12);if(a>z)G.off+=dt;else G.off=Math.max(0,G.off-dt*1.5);if(a<z/2)G.cen+=dt;return a>=1||G.off>=OFFM()}
+function fallTick(){const p=tumble(G.t,G.fo);G.x=p.x;G.y=p.y;G.rot=p.r;if(p.hit>=0&&!G.fhit&&G.t>=p.hit){G.fhit=true;G.shake=.25;buzz(30);dust(G.x,GY-4,12,['#d9c7a7','#fff','#bfae8f']);beep(90,.12,'triangle')}}
 function update(dt){
  for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;p.l-=dt}parts=parts.filter(p=>p.l>0);
  for(const f of floats)f.t+=dt;floats=floats.filter(f=>f.t<1.6);clock+=dt;cheer=Math.max(0,cheer-dt);
@@ -917,12 +935,12 @@ function update(dt){
  else if(s==='fly'){const k=Math.min(1,G.t/.6),tx=Math.min(G.lx,FRONT+8),i=Math.floor((FRONT-G.lx)/SW),ty=(G.lx>FRONT)?BACK-20:(i>=SLOTS?GY-30:BACK-2-G.stack[i].length*13);
   G.x=LINE+(tx-LINE)*k;G.y=(GY-30)+(ty-(GY-30))*k-130*4*k*(1-k);if(k>=1)land()}
  else if(s==='bal'){sway(dt,0);
-  if(balTick(dt)){const n=G.stack[G.slot].length-1;G.stack[G.slot].pop();G.load[G.slot]-=G.w;G.x=slotX(G.slot)-4-n*11;G.y=BACK-2-n*13;return fall(TX('Dengeni kaybettin, sırttan kaydın!'))}
+  if(balTick(dt)){const n=G.stack[G.slot].length-1;G.stack[G.slot].pop();G.load[G.slot]-=G.w;G.x=slotX(G.slot)-4-n*11;G.y=BACK-2-n*13;return fall(TX('Dengeni kaybettin, sırttan kaydın!'),'bal')}
   if(G.t>=1.8){const f=G.cen/1.8;if(f>.55){const p=Math.round(80*L*f);G.score+=p;stat('denge');float(TX('Tam denge! +')+p,slotX(G.slot),BACK-100)}afterLanding()}}
  else if(s==='hold'){const pl=G.pL;sway(dt,pl);
   if(balTick(dt))return collapse();
   if(G.t>=G.holdDur){const f=G.cen/G.holdDur,p=Math.round(100*L*(1+pl)*(.6+.4*f));G.score+=p;stat('hold');float((f>.55?TX('Kaya gibi! +'):TX('Dayandın! +'))+p,slotX(G.pSlot),BACK-90);afterLanding()}}
- else if(s==='fall'){G.rot+=dt*5;G.y=Math.min(GY-14,G.y+dt*260);G.x+=dt*30;if(G.t>1.1){G.role==='jump'?endTurn(false,G.why+TX(' Turu eğilenler aldı.')):(G.score+=500*L,endTurn(true,G.why+TX(' Eğilenler kazandı. +')+500*L))}}
+ else if(s==='fall'){fallTick();if(G.t>1.5){G.role==='jump'?endTurn(false,G.why+TX(' Turu eğilenler aldı.')):(G.score+=500*L,endTurn(true,G.why+TX(' Eğilenler kazandı. +')+500*L))}}
  else if(s==='pause'&&G.t>.6)nextJumper();
  else if(s==='collapse'&&G.t>1.9)G.role==='jump'?endTurn(true,TX('Eşekler yıkıldı, atlayanlar kazandı!')):endTurn(false,TX('Sırtın dayanamadı, eşekler yıkıldı.'));
  else if(s==='result'&&G.t>2.6)nextTurn();
@@ -947,19 +965,21 @@ function drawDemo(){if(demo.T!==theme)demoCast();
  else{drawKid(J,tx,ty,'sit',ph>1.2&&ph<2.4?1:0,0);if(ph<1.1)cheer=1.4}}
 function drawLine(){ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=4;ctx.setLineDash([10,8]);ctx.beginPath();ctx.moveTo(LINE,GY+2);ctx.lineTo(LINE,GY+40);ctx.stroke();ctx.setLineDash([])}
 function draw(){
+ if(EXB>0){ctx.drawImage(bgc,0,bgc.height-2,bgc.width,2,0,H-1,W,EXB+2);const g2=ctx.createLinearGradient(0,H,0,H+EXB);g2.addColorStop(0,'rgba(20,22,28,0)');g2.addColorStop(1,'rgba(20,22,28,.35)');ctx.fillStyle=g2;ctx.fillRect(0,H-1,W,EXB+2);ctx.fillStyle='rgba(0,0,0,.07)';for(let y=H+24;y<H+EXB;y+=30)ctx.fillRect(0,y,W,2)}
  if(EXT>0){ctx.drawImage(bgc,0,0,bgc.width,2,0,-EXT-1,W,EXT+2);const g=ctx.createLinearGradient(0,-EXT,0,0);g.addColorStop(0,'rgba(20,22,28,.28)');g.addColorStop(1,'rgba(20,22,28,0)');ctx.fillStyle=g;ctx.fillRect(0,-EXT-1,W,EXT+1)}
  ctx.drawImage(bgc,0,0,W,H);
  if(!G){drawDemo();return}
  drawFans();drawLine();
  const B=bents(),J=jumpers(),s=G.state,duck=G.role==='duck';
  if(G.shake>0){const a=G.shake*9;ctx.translate((Math.random()-.5)*a,(Math.random()-.5)*a)}
- const colT=G.collapsed?Math.min(1,(s==='collapse'?G.t:9)/.7):0;
+ const colT=G.collapsed?Math.min(1,(s==='collapse'?G.t:9)/.7):0,cT=s==='collapse'?G.t:9,cs=G.slot>=0?G.slot:(G.pSlot>=0?G.pSlot:2);
+ const bAt=i=>Math.max(0,cT-Math.abs(i-cs)*.09-.05),bRot=i=>{const u=bAt(i),T=.42,m=.62+(i%3)*.05;if(u<T)return m*(u/T)*(u/T);const v=u-T;return m-m*.14*Math.abs(Math.sin(v*11))*Math.exp(-v*7)},bDrop=i=>Math.min(1,bAt(i)/.42)*16;
  const swayAll=s==='bal'?Math.sin(G.t*7)*1.5:0;
  if(!colT)shadowAt(FRONT+16,14);drawKid(B[SLOTS],FRONT+16,GY-30,'hold',0,-.05,true,colT?'oh':'');
  const sag=i=>Math.min(9,G.load[i]*2.4)+(duck&&s==='hold'&&Math.abs(i-G.pSlot)<=1?Math.sin(G.t*30)*Math.abs(G.ang)*3:0)+swayAll;
- for(let i=SLOTS-1;i>=0;i--){const r=colT?colT*(.6+(i%3)*.06):(duck&&i===G.pSlot&&s==='hold'?(G.ang+(G.kick||0))*.12:0);drawBent(slotX(i),B[i],sag(i)*(1-colT),r)}
+ for(let i=SLOTS-1;i>=0;i--){const r=colT?bRot(i):(duck&&i===G.pSlot&&s==='hold'?(G.ang+(G.kick||0))*.12:0);drawBent(slotX(i),B[i],sag(i)*(1-colT),r,colT?bDrop(i):0)}
  G.stack.forEach((st,i)=>st.forEach((j,k)=>{const x=slotX(i)-4-k*11,y=BACK-2-k*13+sag(i);
-  if(colT)drawKid(J[j],x+colT*30,y+colT*70,'fly',0,colT*(1.4+k*.3),false,'oh');
+  if(colT){const d=hsh(i,k),p=tumble(bAt(i),{x,y,vx:60+90*d+k*14,vy:-90-60*hsh(k,i)-k*25,w:(d<.25?-1:1)*(3.5+2.5*d+k*.4)});if(p.y>GY-40)shadowAt(p.x,12);drawKid(J[j],p.x,p.y,'fly',0,p.r,false,'oh')}
   else{const live=s==='bal'&&i===G.slot&&k===st.length-1;drawKid(J[j],x,y,live?'bal':'sit',s==='result'&&!duck&&G.win?1:0,live?(G.ang+(G.kick||0))*.7:0)}}));
  for(let i=0;i<SLOTS;i++){if(duck&&i!==G.pSlot)continue;if(G.pvp&&duck)continue;const f=duck?Math.min(1,pLoad()/(3+.3*G.lvl)):Math.min(1,G.load[i]/G.str[i]);
   rr(slotX(i)-26,GY+12,52,10,5,'rgba(20,22,28,.6)');rr(slotX(i)-24,GY+14,48*f,6,3,f>.75?'#e8412b':f>.45?'#ffd23f':'#3cc6b8')}
@@ -1045,11 +1065,11 @@ function hud(){if(!G||screen!=='game')return;
 const sizes=new Map();
 function fitC(c){const r=c.getBoundingClientRect();if(!r.width)return false;const d=Math.min(2,window.devicePixelRatio||1),w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return true}
 let last=performance.now();
-let CX=0,CW=W,EXT=0;
+let CX=0,CW=W,EXT=0,EXB=0;
 function ovl(fn){ctx.save();const k=Math.min(1,(CW-24)/600);ctx.translate(CX+CW/2,-Math.min(EXT*.55,130));ctx.scale(k,k);ctx.translate(-W/2,0);fn();ctx.restore()}
 function loop(n){const dt=Math.min(.05,Math.max(0,(n-last)/1000));last=n;update(dt);musTick();
  const c=screen==='game'?cv:screen==='home'?pv:null;
- if(c&&fitC(c)){ctx=c.getContext('2d');if(c===cv){const A=c.width/c.height;CW=Math.max(VIEW1-VIEW0,Math.min(W,H*A));CX=clamp((VIEW0+VIEW1-CW)/2,0,W-CW)}else{CX=0;CW=W}const k=c.width/CW;const ext=c===cv?Math.max(0,c.height/k-H):0;EXT=ext;ctx.setTransform(k,0,0,c===cv?k:c.height/H,-CX*k,ext*k);if(screen==='home'){const g=G;G=null;draw();G=g}else draw()}
+ if(c&&fitC(c)){ctx=c.getContext('2d');if(c===cv){const A=c.width/c.height;CW=Math.max(VIEW1-VIEW0,Math.min(W,H*A));CX=clamp((VIEW0+VIEW1-CW)/2,0,W-CW)}else{CX=0;CW=W}const k=c.width/CW;const tot=c===cv?Math.max(0,c.height/k-H):0,ext=Math.max(0,(tot-150)/2);EXT=ext;EXB=tot-ext;/* oyun alanı dikeyde ortalanır: üstte duvar, altta zemin uzar */ctx.setTransform(k,0,0,c===cv?k:c.height/H,-CX*k,ext*k);if(screen==='home'){const g=G;G=null;draw();G=g}else draw()}
  hud();requestAnimationFrame(loop)}
 
 
@@ -1118,18 +1138,18 @@ function pvpPress(k,tap){
 function pvpPick(n){n=Math.max(1,Math.min(5,n|0));if(G.state!=='finger')return;
  if(isJ()){G.fn=n;pvSend({k:'fpick',tn:G.turnNo,n});G.state='fwait';G.t=0}else{G.fg=n;pvSend({k:'fguess',tn:G.turnNo,n});G.state='freveal';G.t=0}padMode();beep(440,.08)}
 function landP(){const lx=G.lx;
- if(lx>FRONT){G.x=FRONT+8;return pFall(TX('Yastığa tosladı, yere düştü!'))}
- const i=Math.floor((FRONT-lx)/SW);if(i>=SLOTS){G.y=GY-30;return pFall(TX('Kısa kaldı, ayağı yere değdi!'))}
+ if(lx>FRONT){G.x=FRONT+8;return pFall(TX('Yastığa tosladı, yere düştü!'),'wall')}
+ const i=Math.floor((FRONT-lx)/SW);if(i>=SLOTS){G.y=GY-30;return pFall(TX('Kısa kaldı, ayağı yere değdi!'),'short')}
  const perfect=Math.abs(lx-(slotX(i)-5))<11;G.stack[i].push(G.jumper);G.load[i]+=1+(perfect?.4:0);G.slot=i;cheer=1.2;dust(slotX(i),BACK,10);beep(660,.1);buzz(15);
  const n=G.stack[i].length;if(n>1||perfect)float((n>1?TX('Üst üste ')+n+'! ':'')+(perfect?TX('Tam oturdu!'):''),slotX(i),BACK-60-n*14);
  G.off=0;G.cen=0;G.t=0;G.ang=0;
- if(isJ()){G.state='bal';G.av=(Math.random()<.5?-1:1)*(.6+Math.random()*.3)}
- else{G.pSlot=i;G.pL=G.load[i];G.state='hold';G.av=(Math.random()<.5?-1:1)*(.6+Math.random()*.3+.1*G.pL)}
+ if(isJ()){G.state='bal';G.av=(.4+.6*EZ(G.lvl))*(Math.random()<.5?-1:1)*(.6+Math.random()*.3)}
+ else{G.pSlot=i;G.pL=G.load[i];G.state='hold';G.av=(.4+.6*EZ(G.lvl))*(Math.random()<.5?-1:1)*(.6+Math.random()*.3+.1*G.pL)}
  padMode()}
-function pFall(why){G.fallen=true;G.state='fall';G.t=0;G.why=why;G.after=false;cheer=1;ooo();padMode()}
+function pFall(why,kind){fallStart(kind||'bal');G.fallen=true;G.state='fall';G.t=0;G.why=why;G.after=false;cheer=1;ooo();padMode()}
 function myRes(ok){G.resMe={ok,at:ok?9:G.t};pvSend({k:'res',tn:G.turnNo,j:G.jumper,ok,at:G.resMe.at});G.state='rwait';G.t=0;padMode()}
 function resolveP(){const op=G.resOp[G.turnNo+':'+G.jumper],jr=isJ()?G.resMe:op,dr=isJ()?op:G.resMe;
- if(!jr.ok&&(dr.ok||jr.at<=dr.at)){const n=G.stack[G.slot].length-1;G.stack[G.slot].pop();G.x=slotX(G.slot)-4-n*11;G.y=BACK-2-n*13;G.fallen=true;G.state='fall';G.t=0;G.why=TX('Atlayan dengesini kaybedip düştü!');G.after=false;ooo();padMode();return}
+ if(!jr.ok&&(dr.ok||jr.at<=dr.at)){const n=G.stack[G.slot].length-1;G.stack[G.slot].pop();G.x=slotX(G.slot)-4-n*11;G.y=BACK-2-n*13;fallStart('bal');G.fallen=true;G.state='fall';G.t=0;G.why=TX('Atlayan dengesini kaybedip düştü!');G.after=false;ooo();padMode();return}
  if(!dr.ok){G.collapsed=true;G.state='collapse';G.t=0;G.shake=.7;cheer=3;crowd(2,.12);buzz([60,40,140]);for(let i=0;i<SLOTS;i++)dust(slotX(i),GY-10,8,['#d9c7a7','#fff','#bfae8f']);float(TX('YIKILDI!'),W/2,170,1);padMode();return}
  G.jumper++;if(G.jumper>=TEAM){G.state=isJ()?'finger':'fwaitpick';G.t=0;G.glimpse=.4;beep(520,.12,'triangle')}else{G.state='pause';G.t=0}padMode()}
 function endTurnP(jWin,msg){const my=isJ()===jWin;if(my)G.myW++;else G.opW++;G.nextRole=my?'jump':'duck';
@@ -1148,7 +1168,7 @@ function pvpUpdate(dt){const s=G.state,L=G.lvl;
  else if(s==='hold'){const pl=G.pL;sway(dt,pl);if(balTick(dt))return myRes(false);if(G.t>=1.8)myRes(true)}
  else if(s==='rwait'){if(G.resMe&&G.resOp[G.turnNo+':'+G.jumper])resolveP()}
  else if(s==='pause'&&G.t>.6)nextP();
- else if(s==='fall'){G.rot+=dt*5;G.y=Math.min(GY-14,G.y+dt*260);G.x+=dt*30;if(G.t>1.1)endTurnP(false,G.why+TX(' Turu eğilen aldı.'))}
+ else if(s==='fall'){fallTick();if(G.t>1.5)endTurnP(false,G.why+TX(' Turu eğilen aldı.'))}
  else if(s==='collapse'&&G.t>1.9)endTurnP(true,TX('Eşekler yıkıldı, turu atlayan aldı!'));
  else if(s==='fwaitpick'){if(G.opPick){G.fn=G.opPick;G.opPick=0;G.state='finger';G.t=0;padMode()}}
  else if(s==='fwait'){if(G.opGuess){G.fg=G.opGuess;G.opGuess=0;G.state='freveal';G.t=0;padMode()}}
@@ -1219,7 +1239,7 @@ async function deleteMine(){if(!confirm(TX('Bu cihazdaki skorların ve ortak tab
  toast(ok?TX('Skorların silindi.'):TX('Bu cihazdaki skorlar silindi; ortak tablodaki skor silinemedi.'));renderBest&&renderBest();renderLb()}
 function setStatus(s){$('lbStatus').textContent=s}
 $('lbDel').onclick=deleteMine;
-for(const [id,v] of [['tWeek','week'],['tAll','all'],['tMine','mine']])$(id).onclick=()=>{view=v;for(const x of ['tWeek','tAll','tMine'])$(x).setAttribute('aria-pressed',x===id);renderLb()};
+for(const [id,v] of [['tWeek','week'],['tAll','all']])$(id).onclick=()=>{view=v;for(const x of ['tWeek','tAll'])$(x).setAttribute('aria-pressed',x===id);renderLb()};
 (async()=>{
  if(!window.claude||!window.claude.use){setStatus(TX('Ortak tablo bu görünümde yok; skorlar bu cihazda tutuluyor.'));renderLb();return}
  try{const db=await claude.use('db');if(!db){setStatus(TX('Ortak tablo için giriş yapmalısın; şimdilik skorlar bu cihazda.'));renderLb();return}
@@ -1259,6 +1279,11 @@ $('langBtn').onclick=()=>{try{localStorage.setItem('ue_lang',LANG==='en'?'tr':'e
 paintBg();renderArenas();renderSnd();renderBest();renderLb();TEACH.id='teacher';show('home');syncPlay();
 document.fonts&&document.fonts.ready.then(()=>{paintBg();renderArenas()});requestAnimationFrame(loop);
 }
+
+/* yakınlaştırma kapalı: iki parmakla büyütme ve çift dokunma hiçbir ekranda zoom yapmaz */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 </script>
 </body>
 </html>
