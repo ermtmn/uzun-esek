@@ -13,6 +13,6 @@ window.FIREBASE_CONFIG = {
   messagingSenderId: "990791255301",
   appId: "1:990791255301:web:4506abd24c5a67d600636c",
   /* App Check için Firebase'e kaydedilen telefon uygulamaları (Proje ayarları > Uygulamalarınız) */
-  iosAppId: "",
+  iosAppId: "1:990791255301:ios:08460bac2c6101c100636c",
   androidAppId: ""
 };
