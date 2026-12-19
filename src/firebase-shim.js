@@ -29,7 +29,7 @@ const configured = cfg && typeof cfg.apiKey === 'string' && cfg.apiKey && !cfg.a
 
 if (configured) {
   const app = initializeApp(cfg);
-  /* App Check: jetonu telefonun kendi doğrulama servisi üretir (plugins/app-check), web SDK'sı her isteğe ekler.
+  /* App Check: jetonu telefonun kendi doğrulama servisi üretir (plugins/uzunesek-appcheck), web SDK'sı her isteğe ekler.
      Auth'tan önce başlatılmalı; Firebase'de App Check "Enforce" edilince yalnız gerçek uygulama erişebilir. */
   const plat = Capacitor.getPlatform();
   const nativeAppId = plat === 'ios' ? cfg.iosAppId : plat === 'android' ? cfg.androidAppId : '';
