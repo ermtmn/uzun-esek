@@ -68,7 +68,7 @@ if (configured) {
     doc: makeDoc,
     report: (target, name) => addDoc(collection(fs, 'reports'), {
       target: String(target).slice(0, 127),
-      name: String(name || '').slice(0, 40),
+      name: String(name || '').slice(0, 16),
       by: uid,
       at: serverTimestamp()
     })

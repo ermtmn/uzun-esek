@@ -8,13 +8,19 @@ service cloud.firestore {
     function maxScore(r) {
       return 13000 * (r * (r + 1) / 2 + 3 * r) + 5000;
     }
+    // Oyuncu adı: 2–16 karakter; harf, rakam, boşluk ve . _ ' ! ? - ; harf ya da rakamla başlar.
+    // Oyunun içindeki ad temizleyicisiyle aynı kural, oyunu atlayıp doğrudan yazana da uygulanır.
+    function nameOk(n) {
+      return n is string && n.size() >= 2 && n.size() <= 16
+        && n.matches('^[\\p{L}\\p{N}][\\p{L}\\p{N}\\p{M} ._\'!?-]{0,14}[\\p{L}\\p{N}\\p{M}.!?]$');
+    }
     function themeOk(t) {
       return t in ['sinif', 'piknik', 'bahce', 'sahil'];
     }
     function validScore(d) {
       return d.keys().hasOnly(['name', 'score', 'theme', 'round', 'at', 'wk', 'wScore', 'wRound', 'wTheme'])
         && d.keys().hasAll(['name', 'score', 'theme', 'round', 'at', 'wk', 'wScore', 'wRound', 'wTheme'])
-        && d.name is string && d.name.size() >= 1 && d.name.size() <= 40
+        && nameOk(d.name)
         && d.score is int && d.score >= 0
         && d.round is int && d.round >= 1 && d.round <= 200
         && d.score <= maxScore(d.round)
@@ -39,8 +45,8 @@ service cloud.firestore {
       allow create: if request.auth != null
         && request.resource.data.keys().hasOnly(['target', 'name', 'by', 'at'])
         && request.resource.data.by == request.auth.uid
-        && request.resource.data.target is string && request.resource.data.target.size() < 128
-        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.target is string && request.resource.data.target.size() >= 10 && request.resource.data.target.size() < 128
+        && request.resource.data.name is string && request.resource.data.name.size() <= 16
         && request.resource.data.at == request.time;
       allow read, update, delete: if false;
     }

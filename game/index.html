@@ -493,7 +493,7 @@ const THEMES={
 /* güvenlik: yalnızca kendi tanımlı arenalar (__proto__, constructor gibi anahtarlar reddedilir) */
 const TH=id=>typeof id==='string'&&Object.prototype.hasOwnProperty.call(THEMES,id)?THEMES[id]:null;
 /* güvenlik: görünmez ve yön değiştiren karakterleri temizle, uzunluğu sınırla */
-const cleanName=v=>{let t='';try{t=typeof v==='string'?v:''}catch(e){}return t.slice(0,64).replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u115f\u1160\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\ufe00-\ufe0f\ufeff\uffa0]/g,'').replace(/\s+/g,' ').trim().slice(0,16)};
+const cleanName=v=>{let t='';try{t=typeof v==='string'?v:''}catch(e){}return t.slice(0,64).replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u115f\u1160\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\ufe00-\ufe0f\ufeff\uffa0]/g,'').replace(/[^\p{L}\p{N}\p{M} ._'!?-]/gu,'').replace(/\s+/g,' ').replace(/^[^\p{L}\p{N}]+/u,'').trim().slice(0,16).replace(/[^\p{L}\p{N}\p{M}.!?]+$/u,'')};/* sunucu kuralıyla aynı: harf, rakam, boşluk ve . _ ' ! ? - ; harf ya da rakamla başlar */
 let theme='sinif';try{theme=localStorage.getItem('ue_theme')||'sinif'}catch(e){}if(!TH(theme))theme='sinif';
 const bgc=document.createElement('canvas');bgc.width=W*2;bgc.height=H*2;
 function vignette(c){const v=c.createRadialGradient(W/2,H*.45,H*.35,W/2,H*.5,W*.62);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.22)');c.fillStyle=v;c.fillRect(0,0,W,H)}
