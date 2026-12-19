@@ -2,10 +2,10 @@
 import PackageDescription
 
 let package = Package(
-    name: "AzaleasanAppCheck",
+    name: "AzaleasanUzunesekAppcheck",
     platforms: [.iOS(.v16)],
     products: [
-        .library(name: "AzaleasanAppCheck", targets: ["AzAppCheckPlugin"])
+        .library(name: "AzaleasanUzunesekAppcheck", targets: ["AzAppCheckPlugin"])
     ],
     dependencies: [
         .package(name: "capacitor-ios", path: "../../@capacitor/ios"),
