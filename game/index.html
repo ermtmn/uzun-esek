@@ -1273,12 +1273,12 @@ const clean=d=>{if(!d||typeof d!=='object')return null;
  const T=TH(d.theme),nm=cleanName(d.name);return{name:nm&&!badName(nm)?nm:TX('Oyuncu'),score:sc,theme:T?T.name:'',round:lvl,id:typeof d._id==='string'?d._id:null}};
 const wkRow=d=>d&&typeof d==='object'&&d.wk===weekNo(dayNo())?{name:d.name,score:d.wScore,round:d.wRound,theme:d.wTheme,_id:d._id}:null;
 function renderLb(){const ol=$('lb');ol.textContent='';
- const src=view==='all'?(sharedOk?shared:loadLocal()):view==='week'?(sharedWOk?sharedW.map(wkRow):loadWeekLocal()):loadLocal();
+ const src=view==='all'?(sharedOk?shared:loadLocal()):view==='week'?(sharedWOk?sharedW.map(wkRow):sharedOk?shared.map(wkRow):loadWeekLocal()):loadLocal();
  $('lbSub').textContent=view==='week'?TX('Her pazartesi sıfırlanır · ')+daysToMonday()+TX(' gün kaldı'):view==='all'?TX('Herkesin en iyi skoru'):TX('Bu telefonda oynanan en iyi skorlar');
  const bl=blocked();const list=src.map(clean).filter(s=>s&&!(s.id&&bl.includes(s.id))).sort((a,b)=>b.score-a.score).slice(0,10);
  if(!list.length){const li=document.createElement('li');li.style.display='block';li.textContent=view==='week'?TX('Bu hafta henüz skor yok. Haftanın ilk birincisi sen ol!'):TX('Henüz skor yok. İlk rekor senin olsun!');ol.append(li)}
  list.forEach((s,i)=>{const li=document.createElement('li'),rk=document.createElement('span'),nm=document.createElement('span'),sm=document.createElement('small'),sc=document.createElement('span');
-  rk.className='rk';rk.textContent=i+1;nm.className='nm';nm.textContent=s.name;sm.textContent=s.theme+(s.theme?' · ':'')+(LANG==='en'?'Level '+s.round:s.round+'. seviye');if(s.name===getName())li.className='me';nm.append(sm);sc.className='sc';sc.textContent=s.score.toLocaleString(NUMLOC);li.append(rk,nm,sc);
+  rk.className='rk';rk.textContent=i+1;nm.className='nm';nm.textContent=s.name;sm.textContent=s.theme+(s.theme?' · ':'')+(LANG==='en'?'Level '+s.round:s.round+'. seviye');if(s.id?s.id===UID:s.name===getName())li.className='me';nm.append(sm);sc.className='sc';sc.textContent=s.score.toLocaleString(NUMLOC);li.append(rk,nm,sc);
   if(s.id&&s.id!==UID&&view!=='mine'){const f=document.createElement('button');f.className='flag';f.textContent='⚑';f.setAttribute('aria-label',s.name+TX(' adlı oyuncuyu bildir'));f.onclick=()=>reportPlayer(s);li.append(f)}
   ol.append(li)});
  $('lbDel').hidden=!(DB&&UID&&canWrite)&&!loadLocal().length}
@@ -1288,8 +1288,9 @@ function reportPlayer(s){if(!confirm((LANG==='en'?'Report "':'"')+s.name+TX('" a
  try{DB&&typeof DB.report==='function'&&DB.report(s.id,s.name)}catch(e){}toast(TX('Bildirildi ve gizlendi. Teşekkürler!'));renderLb()}
 async function deleteMine(){if(!confirm(TX('Bu cihazdaki skorların ve ortak tablodaki skorun silinsin mi? Bu geri alınamaz.')))return;
  try{localStorage.removeItem('ue_scores');localStorage.removeItem('ue_week')}catch(e){}
- let ok=true;if(DB&&UID){try{const r=DB.doc('scores/'+UID);if(typeof r.delete==='function')await withTimeout(r.delete(),8000);else ok=false}catch(e){ok=false}}
- toast(ok?TX('Skorların silindi.'):TX('Bu cihazdaki skorlar silindi; ortak tablodaki skor silinemedi.'));renderBest&&renderBest();renderLb()}
+ let ok=true,why='';if(DB&&UID){try{const r=DB.doc('scores/'+UID);if(typeof r.delete==='function')await withTimeout(r.delete(),8000);else ok=false}catch(e){ok=false;why=(e&&(e.code||e.message))||''}}
+ if(ok){shared=shared.filter(d=>d&&d._id!==UID);sharedW=sharedW.filter(d=>d&&d._id!==UID)}
+ toast(ok?TX('Skorların silindi.'):TX('Bu cihazdaki skorlar silindi; ortak tablodaki skor silinemedi.')+(why?' ('+why+')':''));renderBest&&renderBest();renderLb()}
 function setStatus(s){$('lbStatus').textContent=s}
 $('lbDel').onclick=deleteMine;
 for(const [id,v] of [['tWeek','week'],['tAll','all']])$(id).onclick=()=>{view=v;for(const x of ['tWeek','tAll'])$(x).setAttribute('aria-pressed',x===id);renderLb()};
