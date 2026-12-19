@@ -1288,7 +1288,7 @@ function reportPlayer(s){if(!confirm((LANG==='en'?'Report "':'"')+s.name+TX('" a
  try{DB&&typeof DB.report==='function'&&DB.report(s.id,s.name)}catch(e){}toast(TX('Bildirildi ve gizlendi. Teşekkürler!'));renderLb()}
 async function deleteMine(){if(!confirm(TX('Bu cihazdaki skorların ve ortak tablodaki skorun silinsin mi? Bu geri alınamaz.')))return;
  try{localStorage.removeItem('ue_scores');localStorage.removeItem('ue_week')}catch(e){}
- let ok=true;if(DB&&UID){try{const r=DB.doc('scores/'+UID);if(typeof r.delete==='function')await r.delete();else ok=false}catch(e){ok=false}}
+ let ok=true;if(DB&&UID){try{const r=DB.doc('scores/'+UID);if(typeof r.delete==='function')await withTimeout(r.delete(),8000);else ok=false}catch(e){ok=false}}
  toast(ok?TX('Skorların silindi.'):TX('Bu cihazdaki skorlar silindi; ortak tablodaki skor silinemedi.'));renderBest&&renderBest();renderLb()}
 function setStatus(s){$('lbStatus').textContent=s}
 $('lbDel').onclick=deleteMine;
