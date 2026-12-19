@@ -933,7 +933,8 @@ if(fsOk())$('fsBtn').hidden=false;
 $('fsBtn').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();return}
  await document.documentElement.requestFullscreen({navigationUI:'hide'});try{await screen.orientation.lock('portrait')}catch(e){}}catch(e){toast(TX('Tam ekran açılamadı.'))}};
 $('resumeBtn').onclick=()=>{if(G)G.paused=false;$('shPause').hidden=true};
-$('quitBtn').onclick=async()=>{$('shPause').hidden=true;if(G&&G.pvp){await leaveRoom(false);G=null;show('room');return}if(G&&G.score>0){stat('scoresum',G.score);await saveScore()}G=null;show('home')};
+/* Ana menü: önce hemen menüye dön, skor arka planda kaydedilir (internet yavaşsa ya da yoksa oyun donmasın) */
+$('quitBtn').onclick=()=>{$('shPause').hidden=true;if(G&&G.pvp){G=null;show('room');leaveRoom(false).catch(()=>{});return}if(G&&G.score>0){stat('scoresum',G.score);saveScore().catch(()=>{})}G=null;show('home')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!(G&&G.pvp))pauseGame();musVis()});
 /* telefon yan çevrilirse oyun durur (oyun yalnızca dikey) */
 const landQ=matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:540px)');
@@ -1304,7 +1305,10 @@ for(const [id,v] of [['tWeek','week'],['tAll','all']])$(id).onclick=()=>{view=v;
   db.collection('scores').where('wk','==',weekNo(dayNo())).orderBy('wScore','desc').limit(60).onSnapshot(s=>{sharedWOk=true;sharedW=s.docs.map(d=>{try{return Object.assign({},d.data(),{_id:d.id})}catch(e){return null}});renderLb()},e=>{sharedWOk=false;renderLb()});
  }catch(e){setStatus(TX('Ortak tabloya bağlanılamadı; skorlar bu cihazda.'));renderLb()}
 })();
-async function saveScore(){
+/* ağ işi en fazla 8 sn beklenir; cevap gelmezse skor cihazda kalır */
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),ms))]);
+async function saveScore(){return withTimeout(saveScore0(),8000).catch(()=>TX('Ortak tabloya yazılamadı; skor bu cihazda kaldı.'))}
+async function saveScore0(){
  const wk=weekNo(dayNo()),rec={name:cleanName(G.name)||TX('Oyuncu'),score:Math.floor(G.score),theme:TH(theme)?theme:'sinif',round:G.lvl,at:Date.now()};
  try{const l=loadLocal();l.push(rec);l.sort((a,b)=>b.score-a.score);localStorage.setItem('ue_scores',JSON.stringify(l.slice(0,20)));
   const wl=loadWeekLocal();wl.push(rec);wl.sort((a,b)=>b.score-a.score);lsSet('ue_week',{w:wk,list:wl.slice(0,15)})}catch(err){}
