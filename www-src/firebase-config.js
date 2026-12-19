@@ -11,5 +11,8 @@ window.FIREBASE_CONFIG = {
   projectId: "uzun-esek",
   storageBucket: "uzun-esek.firebasestorage.app",
   messagingSenderId: "990791255301",
-  appId: "1:990791255301:web:4506abd24c5a67d600636c"
+  appId: "1:990791255301:web:4506abd24c5a67d600636c",
+  /* App Check için Firebase'e kaydedilen telefon uygulamaları (Proje ayarları > Uygulamalarınız) */
+  iosAppId: "",
+  androidAppId: ""
 };

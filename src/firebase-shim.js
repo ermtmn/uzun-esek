@@ -6,11 +6,14 @@
  * böylece oyunun kodu hiç değişmeden hem web'de hem telefonda çalışır.
  *
  *  - Giriş: Firebase Anonymous Auth (kullanıcıdan hesap istenmez)
+ *  - App Check: istekler gerçek uygulamadan geldiğini kanıtlar (iPhone: DeviceCheck, Android: Play Integrity)
  *  - Puan tablosu: Cloud Firestore, "scores/{uid}" belgeleri
  *  - Bildirimler: Cloud Firestore, "reports" koleksiyonu (sadece yazılabilir)
  *  - Oda modu: Realtime Database, "rooms/{oda}/peers/{uid}" (bağlantı kopunca otomatik silinir)
  */
 import { initializeApp } from 'firebase/app';
+import { initializeAppCheck, CustomProvider } from 'firebase/app-check';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, inMemoryPersistence, signInAnonymously, onAuthStateChanged } from 'firebase/auth';
 import {
   getFirestore, collection, query, where, orderBy, limit, onSnapshot,
@@ -26,6 +29,25 @@ const configured = cfg && typeof cfg.apiKey === 'string' && cfg.apiKey && !cfg.a
 
 if (configured) {
   const app = initializeApp(cfg);
+  /* App Check: jetonu telefonun kendi doğrulama servisi üretir (plugins/app-check), web SDK'sı her isteğe ekler.
+     Auth'tan önce başlatılmalı; Firebase'de App Check "Enforce" edilince yalnız gerçek uygulama erişebilir. */
+  const plat = Capacitor.getPlatform();
+  const nativeAppId = plat === 'ios' ? cfg.iosAppId : plat === 'android' ? cfg.androidAppId : '';
+  if (nativeAppId) {
+    const AzAppCheck = registerPlugin('AzAppCheck');
+    const opts = { iosAppId: cfg.iosAppId || '', androidAppId: cfg.androidAppId || '', apiKey: cfg.apiKey, projectId: cfg.projectId, gcmSenderId: cfg.messagingSenderId };
+    try {
+      initializeAppCheck(app, {
+        provider: new CustomProvider({
+          getToken: async () => {
+            const r = await AzAppCheck.getToken(opts);
+            return { token: r.token, expireTimeMillis: Number(r.expireTimeMillis) };
+          }
+        }),
+        isTokenAutoRefreshEnabled: true
+      });
+    } catch (e) { /* App Check başlatılamazsa oyun yine açılır; Firebase zorunlu tutuyorsa çevrimiçi kısımlar çalışmaz */ }
+  }
   /* iOS WebView'da getAuth() takılabildiği için oturum açma yönlendirmesi olmadan, doğrudan kalıcı depolamayla başlatılır */
   const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence, inMemoryPersistence] });
   const fs = getFirestore(app);

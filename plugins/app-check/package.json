@@ -1,0 +1,9 @@
+{
+  "name": "@azaleasan/app-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firebase App Check jetonu (iOS: DeviceCheck, Android: Play Integrity) - Uzun Eşek",
+  "main": "index.js",
+  "capacitor": { "ios": { "src": "ios" }, "android": { "src": "android" } },
+  "peerDependencies": { "@capacitor/core": ">=9.0.0" }
+}

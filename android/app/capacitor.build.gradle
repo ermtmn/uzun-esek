@@ -8,6 +8,7 @@ android {
 }
 
 dependencies {
+    implementation project(':azaleasan-app-check')
     implementation project(':capacitor-community-keep-awake')
     implementation project(':capacitor-app')
     implementation project(':capacitor-haptics')
